@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝐙𝐀𝐘𝐕𝐄𝐍 𝐂𝐑𝐔𝐙 | 𝐀𝐈 𝐁𝐈𝐍𝐀𝐑𝐘 𝐁𝐎𝐓 𝐕𝟐</title>
+
+<style>
+:root {
+--gold:#ffd700;
+--silver:#e2e8f0;
+--bg:#09090b;
+--green:#00e676;
+--red:#ff1744;
+}
+
+* {
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+body {
+background:radial-gradient(circle at top,#292315,#09090b 75%);
+color:white;
+font-family:Arial,sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:15px;
+}
+
+.container {
+width:100%;
+max-width:540px;
+}
+
+.card {
+background:rgba(18,18,22,.97);
+border:1px solid var(--gold);
+border-radius:20px;
+padding:23px;
+box-shadow:0 0 25px rgba(255,215,0,.3);
+}
+
+h1 {
+text-align:center;
+font-size:1.55rem;
+background:linear-gradient(135deg,var(--gold),var(--silver));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:8px;
+}
+
+.subtitle {
+text-align:center;
+font-family:monospace;
+font-size:.76rem;
+color:var(--silver);
+margin-bottom:22px;
+}
+
+label {
+display:block;
+color:var(--gold);
+font-size:.85rem;
+font-weight:bold;
+margin-bottom:7px;
+}
+
+input,select {
+width:100%;
+padding:13px;
+background:#050505;
+border:1px solid var(--gold);
+border-radius:10px;
+color:white;
+margin-bottom:17px;
+font-size:.9rem;
+}
+
+button {
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:linear-gradient(135deg,var(--gold),var(--silver));
+color:black;
+font-weight:900;
+font-size:.95rem;
+cursor:pointer;
+}
+
+button:disabled {
+opacity:.5;
+}
+
+.pin {
+text-align:center;
+font-size:1.5rem;
+letter-spacing:8px;
+}
+
+.status {
+text-align:center;
+padding:10px;
+border:1px solid #444;
+border-radius:8px;
+font-size:.78rem;
+margin-bottom:17px;
+color:var(--gold);
+}
+
+.expiration {
+padding:13px;
+border:1px solid var(--gold);
+background:rgba(255,215,0,.08);
+text-align:center;
+border-radius:9px;
+margin-bottom:18px;
+}
+
+#loading {
+display:none;
+text-align:center;
+padding:20px;
+color:var(--gold);
+}
+
+.loader {
+width:40px;
+height:40px;
+border:3px solid #555;
+border-top-color:var(--gold);
+border-radius:50%;
+animation:spin .8s linear infinite;
+margin:0 auto 15px;
+}
+
+@keyframes spin {
+to {transform:rotate(360deg);}
+}
+
+#result {
+display:none;
+margin-top:20px;
+padding:18px;
+border:1px solid var(--gold);
+border-radius:14px;
+background:#050505;
+text-align:center;
+}
+
+.action {
+font-size:2rem;
+font-weight:900;
+margin:15px 0;
+}
+
+.buy {color:var(--green);}
+.sell {color:var(--red);}
+.wait {color:var(--gold);}
+
+.badge {
+display:inline-block;
+padding:7px 13px;
+border:1px solid var(--gold);
+border-radius:20px;
+color:var(--gold);
+font-size:.8rem;
+}
+
+.details {
+text-align:left;
+font-size:.79rem;
+line-height:2;
+padding:13px;
+background:#111;
+border-radius:9px;
+margin-top:15px;
+overflow-wrap:anywhere;
+}
+
+.footer {
+text-align:center;
+font-size:.7rem;
+color:#888;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card" id="lock">
+
+<h1>🔐 𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 | 𝐋𝐎𝐂𝐊</h1>
+
+<p class="subtitle">𝐄𝐍𝐓𝐄𝐑 𝐀𝐂𝐂𝐄𝐒𝐒 𝐂𝐎𝐃𝐄</p>
+
+<input id="pin" class="pin" type="password"
+maxlength="4" placeholder="••••">
+
+<button onclick="unlock()">🔓 𝐃É𝐁𝐋𝐎𝐐𝐔𝐄𝐑</button>
+
+<p id="error" style="display:none;color:red;text-align:center;margin-top:15px">
+❌ 𝐂𝐎𝐃𝐄 𝐈𝐍𝐂𝐎𝐑𝐑𝐄𝐂𝐓
+</p>
+
+</div>
+
+<div class="card" id="bot" style="display:none">
+
+<h1>🤖 𝐙𝐀𝐘𝐕𝐄𝐍 𝐂𝐑𝐔𝐙 | 𝐁𝐎𝐓 𝐕𝟐</h1>
+
+<p class="subtitle">𝐏𝐎𝐂𝐊𝐄𝐓 𝐎𝐏𝐓𝐈𝐎𝐍 𝐁𝐈𝐍𝐀𝐑𝐘 𝐀𝐈</p>
+
+<div class="status" id="status">
+🟡 𝐒𝐈𝐌𝐔𝐋𝐀𝐓𝐈𝐎𝐍 𝐌𝐎𝐃𝐄
+</div>
+
+<label>📊 𝐌𝐀𝐑𝐂𝐇É :</label>
+
+<select id="category" onchange="updateAssets()">
+<option value="forex">𝐅𝐎𝐑𝐄𝐗</option>
+<option value="crypto">𝐂𝐑𝐘𝐏𝐓𝐎</option>
+<option value="commodities">𝐂𝐎𝐌𝐌𝐎𝐃𝐈𝐓𝐈𝐄𝐒</option>
+<option value="indices">𝐈𝐍𝐃𝐈𝐂𝐄𝐒</option>
+<option value="stocks">𝐒𝐓𝐎𝐂𝐊𝐒</option>
+</select>
+
+<label>📈 𝐏𝐀𝐈𝐑 / 𝐀𝐒𝐒𝐄𝐓 :</label>
+
+<select id="asset"></select>
+
+<label>🌐 𝐓𝐘𝐏𝐄 𝐃𝐔 𝐌𝐀𝐑𝐂𝐇É :</label>
+
+<select id="marketType">
+<option value="LIVE">𝐋𝐈𝐕𝐄</option>
+<option value="OTC">𝐎𝐓𝐂</option>
+</select>
+
+<label>⏱️ 𝐓𝐈𝐌𝐄𝐅𝐑𝐀𝐌𝐄 :</label>
+
+<select id="timeframe">
+<option value="1min">𝟏 𝐌𝐈𝐍</option>
+<option value="5min">𝟓 𝐌𝐈𝐍</option>
+<option value="15min">𝟏𝟓 𝐌𝐈𝐍</option>
+</select>
+
+<div class="expiration">
+⚡ 𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐀𝐍𝐀𝐋𝐘𝐒𝐈𝐒
+<br>
+𝐂𝐀𝐋𝐋 / 𝐏𝐔𝐓 / 𝐖𝐀𝐈𝐓
+</div>
+
+<label>🔑 𝐀𝐏𝐈 𝐊𝐄𝐘 :</label>
+
+<input id="apiKey" type="password"
+placeholder="Twelve Data API Key">
+
+<button id="analyze" onclick="analyze()">
+🔍 𝐀𝐍𝐀𝐋𝐘𝐒𝐄𝐑 𝐋𝐄 𝐌𝐀𝐑𝐂𝐇É
+</button>
+
+<div id="loading">
+<div class="loader"></div>
+𝐀𝐍𝐀𝐋𝐘𝐒𝐄 𝐃𝐄𝐒 𝐈𝐍𝐃𝐈𝐂𝐀𝐓𝐄𝐔𝐑𝐒...
+</div>
+
+<div id="result">
+
+<span class="badge" id="score">𝐒𝐂𝐎𝐑𝐄 : --%</span>
+
+<p id="pair" style="margin-top:15px"></p>
+
+<div class="action wait" id="signal">
+𝐖𝐀𝐈𝐓
+</div>
+
+<p id="reason" style="color:var(--gold);font-size:.8rem"></p>
+
+<div class="details" id="details"></div>
+
+</div>
+
+<div class="footer">
+𝐙𝐀𝐘𝐕𝐄𝐍 𝐂𝐑𝐔𝐙 © 𝟐𝟎𝟐𝟔
+<br>
+𝐀𝐈 𝐁𝐈𝐍𝐀𝐑𝐘 𝐁𝐎𝐓 𝐕𝟐
+</div>
+
+</div>
+</div>
+
+<script>
+
+function unlock(){
+if(document.getElementById("pin").value==="0997"){
+document.getElementById("lock").style.display="none";
+document.getElementById("bot").style.display="block";
+}else{
+document.getElementById("error").style.display="block";
+}
+}
+
+document.getElementById("pin").addEventListener("keydown",e=>{
+if(e.key==="Enter")unlock();
+});
+
+const assets={
+forex:[
+"EUR/USD","GBP/USD","USD/JPY","AUD/USD",
+"USD/CAD","USD/CHF","NZD/USD","EUR/GBP",
+"EUR/JPY","GBP/JPY","AUD/JPY","EUR/AUD",
+"GBP/AUD","AUD/CAD","NZD/JPY"
+],
+crypto:[
+"BTC/USD","ETH/USD","BNB/USD","SOL/USD",
+"XRP/USD","ADA/USD","DOGE/USD","LTC/USD",
+"AVAX/USD","DOT/USD"
+],
+commodities:[
+"XAU/USD","XAG/USD","WTI","BRENT",
+"NATURAL GAS","COPPER"
+],
+indices:[
+"SPX","NDX","DJI","FTSE","DAX",
+"NIKKEI","VIX"
+],
+stocks:[
+"AAPL","MSFT","GOOGL","AMZN","TSLA",
+"NVDA","META","NFLX","AMD","INTC"
+]
+};
+
+function updateAssets(){
+const category=document.getElementById("category").value;
+const select=document.getElementById("asset");
+select.innerHTML="";
+assets[category].forEach(a=>{
+const option=document.createElement("option");
+option.value=a;
+option.textContent="𝐙𝐀𝐘𝐕𝐄𝐍 | "+a;
+select.appendChild(option);
+});
+}
+
+updateAssets();
+
+function ema(data,period){
+let k=2/(period+1);
+let value=data[0];
+for(let i=1;i<data.length;i++){
+value=data[i]*k+value*(1-k);
+}
+return value;
+}
+
+function rsi(data,period=14){
+let gain=0,loss=0;
+for(let i=data.length-period;i<data.length;i++){
+let diff=data[i]-data[i-1];
+if(diff>0)gain+=diff;
+else loss-=diff;
+}
+if(loss===0)return 100;
+let rs=gain/loss;
+return 100-100/(1+rs);
+}
+
+function macd(data){
+return ema(data.slice(-26),12)-ema(data.slice(-26),26);
+}
+
+function analyzeCandles(candles){
+const a=candles.at(-1);
+const b=candles.at(-2);
+
+if(b.close<b.open && a.close>a.open &&
+a.close>b.open && a.open<b.close){
+return {name:"BULLISH ENGULFING",direction:1};
+}
+
+if(b.close>b.open && a.close<a.open &&
+a.close<b.open && a.open>b.close){
+return {name:"BEARISH ENGULFING",direction:-1};
+}
+
+return {name:"NEUTRAL",direction:0};
+}
+
+async function getData(symbol,interval,key){
+
+let apiSymbol=symbol.replace("/","/");
+
+const url=new URL("https://api.twelvedata.com/time_series");
+
+url.searchParams.set("symbol",apiSymbol);
+url.searchParams.set("interval",interval);
+url.searchParams.set("outputsize","100");
+url.searchParams.set("apikey",key);
+
+const response=await fetch(url);
+
+if(!response.ok)throw new Error("API CONNECTION ERROR");
+
+const json=await response.json();
+
+if(!json.values)throw new Error(json.message||"DATA UNAVAILABLE");
+
+return json.values.reverse().map(c=>({
+open:Number(c.open),
+high:Number(c.high),
+low:Number(c.low),
+close:Number(c.close)
+}));
+}
+
+async function analyze(){
+
+const key=document.getElementById("apiKey").value.trim();
+
+const symbol=document.getElementById("asset").value;
+const type=document.getElementById("marketType").value;
+const interval=document.getElementById("timeframe").value;
+
+if(!key){
+alert("𝐄𝐍𝐓𝐑𝐄𝐙 𝐕𝐎𝐓𝐑𝐄 𝐀𝐏𝐈 𝐊𝐄𝐘");
+return;
+}
+
+if(type==="OTC"){
+alert("𝐎𝐓𝐂 : 𝐂𝐄𝐓𝐓𝐄 𝐒𝐎𝐔𝐑𝐂𝐄 𝐃𝐄 𝐃𝐎𝐍𝐍É𝐄𝐒 𝐍𝐄 𝐅𝐎𝐔𝐑𝐍𝐈𝐓 𝐏𝐀𝐒 𝐋𝐄𝐒 𝐏𝐑𝐈𝐗 𝐎𝐓𝐂 𝐃𝐄 𝐏𝐎𝐂𝐊𝐄𝐓 𝐎𝐏𝐓𝐈𝐎𝐍. 𝐀𝐍𝐀𝐋𝐘𝐒𝐄 𝐍𝐎𝐍 𝐃𝐈𝐒𝐏𝐎𝐍𝐈𝐁𝐋𝐄.");
+return;
+}
+
+const btn=document.getElementById("analyze");
+const loading=document.getElementById("loading");
+const result=document.getElementById("result");
+
+btn.disabled=true;
+loading.style.display="block";
+result.style.display="none";
+
+try{
+
+const candles=await getData(symbol,interval,key);
+
+if(candles.length<50)throw new Error("INSUFFICIENT DATA");
+
+const prices=candles.map(c=>c.close);
+
+const last=prices.at(-1);
+
+const r=rsi(prices);
+const e9=ema(prices.slice(-50),9);
+const e21=ema(prices.slice(-50),21);
+const e50=ema(prices.slice(-50),50);
+const m=macd(prices);
+
+const pattern=analyzeCandles(candles);
+
+let buy=0,sell=0;
+
+if(e9>e21)buy+=2;
+else sell+=2;
+
+if(e21>e50)buy+=2;
+else sell+=2;
+
+if(r>50 && r<70)buy+=2;
+else if(r<50 && r>30)sell+=2;
+
+if(m>0)buy+=2;
+else sell+=2;
+
+if(pattern.direction===1)buy+=2;
+if(pattern.direction===-1)sell+=2;
+
+let direction="𝐖𝐀𝐈𝐓";
+let css="wait";
+let score=Math.round(Math.max(buy,sell)/(buy+sell)*100);
+
+if(buy>sell && score>=75){
+direction="𝐂𝐀𝐋𝐋 🟢";
+css="buy";
+}else if(sell>buy && score>=75){
+direction="𝐏𝐔𝐓 🔴";
+css="sell";
+}
+
+document.getElementById("pair").textContent=
+"𝐀𝐒𝐒𝐄𝐓 : "+symbol+" | "+type;
+
+const signal=document.getElementById("signal");
+signal.textContent=direction;
+signal.className="action "+css;
+
+document.getElementById("score").textContent=
+"𝐂𝐎𝐍𝐅𝐋𝐔𝐄𝐍𝐂𝐄 : "+score+"%";
+
+document.getElementById("reason").textContent=
+"𝐁𝐔𝐘 : "+buy+" | 𝐒𝐄𝐋𝐋 : "+sell;
+
+document.getElementById("details").innerHTML=`
+
+🕯️ 𝐂𝐀𝐍𝐃𝐋𝐄 : ${pattern.name}<br>
+📊 𝐑𝐒𝐈 : ${r.toFixed(2)}<br>
+📈 𝐄𝐌𝐀 𝟗 : ${e9.toFixed(5)}<br>
+📈 𝐄𝐌𝐀 𝟐𝟏 : ${e21.toFixed(5)}<br>
+📈 𝐄𝐌𝐀 𝟓𝟎 : ${e50.toFixed(5)}<br>
+📉 𝐌𝐀𝐂𝐃 : ${m.toFixed(5)}<br>
+💰 𝐏𝐑𝐈𝐗 : ${last}<br>
+⏱️ 𝐓𝐈𝐌𝐄𝐅𝐑𝐀𝐌𝐄 : ${interval}<br>
+🛡️ 𝐌𝐎𝐃𝐄 : 𝐒𝐈𝐌𝐔𝐋𝐀𝐓𝐈𝐎𝐍
+
+`;
+
+document.getElementById("status").textContent=
+"🟢 𝐃𝐎𝐍𝐍É𝐄𝐒 𝐋𝐈𝐕𝐄 𝐑𝐄Ç𝐔𝐄𝐒";
+
+loading.style.display="none";
+result.style.display="block";
+
+}catch(error){
+
+loading.style.display="none";
+
+document.getElementById("status").textContent=
+"🔴 𝐄𝐑𝐑𝐄𝐔𝐑 𝐃𝐄 𝐂𝐎𝐍𝐍𝐄𝐗𝐈𝐎𝐍";
+
+alert(error.message);
+
+}finally{
+btn.disabled=false;
+}
+
+}
+
+</script>
+</body>
+</html>
