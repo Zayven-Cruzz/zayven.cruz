@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>𝐙𝐀𝐘𝐕𝐄𝐍 𝐂𝐑𝐔𝐙 | 𝐀𝐈 𝐁𝐈𝐍𝐀𝐑𝐘 𝐁𝐎𝐓 𝐕𝟐</title>
 
 <style>
@@ -246,9 +247,12 @@ maxlength="4" placeholder="••••">
 <label>⏱️ 𝐓𝐈𝐌𝐄𝐅𝐑𝐀𝐌𝐄 :</label>
 
 <select id="timeframe">
+<option value="5s">𝟓 𝐒𝐄𝐂</option>
+<option value="10s">𝟏𝟎 𝐒𝐄𝐂</option>
+<option value="15s">𝟏𝟓 𝐒𝐄𝐂</option>
+<option value="30s">𝟑𝟎 𝐒𝐄𝐂</option>
 <option value="1min">𝟏 𝐌𝐈𝐍</option>
 <option value="5min">𝟓 𝐌𝐈𝐍</option>
-<option value="15min">𝟏𝟓 𝐌𝐈𝐍</option>
 </select>
 
 <div class="expiration">
@@ -257,18 +261,13 @@ maxlength="4" placeholder="••••">
 𝐂𝐀𝐋𝐋 / 𝐏𝐔𝐓 / 𝐖𝐀𝐈𝐓
 </div>
 
-<label>🔑 𝐀𝐏𝐈 𝐊𝐄𝐘 :</label>
-
-<input id="apiKey" type="password"
-placeholder="Twelve Data API Key">
-
 <button id="analyze" onclick="analyze()">
 🔍 𝐀𝐍𝐀𝐋𝐘𝐒𝐄𝐑 𝐋𝐄 𝐌𝐀𝐑𝐂𝐇É
 </button>
 
 <div id="loading">
 <div class="loader"></div>
-𝐀𝐍𝐀𝐋𝐘𝐒𝐄 𝐃𝐄𝐒 𝐈𝐍𝐃𝐈𝐂𝐀𝐓𝐄𝐔𝐑𝐒...
+𝐀𝐍𝐀𝐋𝐘𝐒𝐄 𝐄𝐍 𝐂𝐎𝐔𝐑𝐒...
 </div>
 
 <div id="result">
@@ -299,12 +298,18 @@ placeholder="Twelve Data API Key">
 <script>
 
 function unlock(){
+
 if(document.getElementById("pin").value==="0997"){
+
 document.getElementById("lock").style.display="none";
 document.getElementById("bot").style.display="block";
+
 }else{
+
 document.getElementById("error").style.display="block";
+
 }
+
 }
 
 document.getElementById("pin").addEventListener("keydown",e=>{
@@ -312,131 +317,156 @@ if(e.key==="Enter")unlock();
 });
 
 const assets={
+
 forex:[
 "EUR/USD","GBP/USD","USD/JPY","AUD/USD",
 "USD/CAD","USD/CHF","NZD/USD","EUR/GBP",
 "EUR/JPY","GBP/JPY","AUD/JPY","EUR/AUD",
 "GBP/AUD","AUD/CAD","NZD/JPY"
 ],
+
 crypto:[
 "BTC/USD","ETH/USD","BNB/USD","SOL/USD",
 "XRP/USD","ADA/USD","DOGE/USD","LTC/USD",
 "AVAX/USD","DOT/USD"
 ],
+
 commodities:[
 "XAU/USD","XAG/USD","WTI","BRENT",
 "NATURAL GAS","COPPER"
 ],
+
 indices:[
 "SPX","NDX","DJI","FTSE","DAX",
 "NIKKEI","VIX"
 ],
+
 stocks:[
 "AAPL","MSFT","GOOGL","AMZN","TSLA",
 "NVDA","META","NFLX","AMD","INTC"
 ]
+
 };
 
 function updateAssets(){
+
 const category=document.getElementById("category").value;
 const select=document.getElementById("asset");
+
 select.innerHTML="";
+
 assets[category].forEach(a=>{
+
 const option=document.createElement("option");
+
 option.value=a;
 option.textContent="𝐙𝐀𝐘𝐕𝐄𝐍 | "+a;
+
 select.appendChild(option);
+
 });
+
 }
 
 updateAssets();
 
 function ema(data,period){
-let k=2/(period+1);
+
+const k=2/(period+1);
 let value=data[0];
+
 for(let i=1;i<data.length;i++){
+
 value=data[i]*k+value*(1-k);
+
 }
+
 return value;
+
 }
 
 function rsi(data,period=14){
-let gain=0,loss=0;
+
+let gain=0;
+let loss=0;
+
 for(let i=data.length-period;i<data.length;i++){
-let diff=data[i]-data[i-1];
+
+const diff=data[i]-data[i-1];
+
 if(diff>0)gain+=diff;
 else loss-=diff;
-}
-if(loss===0)return 100;
-let rs=gain/loss;
-return 100-100/(1+rs);
+
 }
 
-function macd(data){
-return ema(data.slice(-26),12)-ema(data.slice(-26),26);
+if(loss===0)return 100;
+
+const rs=gain/loss;
+
+return 100-100/(1+rs);
+
 }
 
 function analyzeCandles(candles){
+
 const a=candles.at(-1);
 const b=candles.at(-2);
 
-if(b.close<b.open && a.close>a.open &&
-a.close>b.open && a.open<b.close){
-return {name:"BULLISH ENGULFING",direction:1};
+if(
+b.close<b.open &&
+a.close>a.open &&
+a.close>b.open &&
+a.open<b.close
+){
+
+return "BULLISH ENGULFING";
+
 }
 
-if(b.close>b.open && a.close<a.open &&
-a.close<b.open && a.open>b.close){
-return {name:"BEARISH ENGULFING",direction:-1};
+if(
+b.close>b.open &&
+a.close<a.open &&
+a.close<b.open &&
+a.open>b.close
+){
+
+return "BEARISH ENGULFING";
+
 }
 
-return {name:"NEUTRAL",direction:0};
+return "NEUTRAL";
+
 }
 
-async function getData(symbol,interval,key){
+function generateDemoCandles(){
 
-let apiSymbol=symbol.replace("/","/");
+let price=100;
+const candles=[];
 
-const url=new URL("https://api.twelvedata.com/time_series");
+for(let i=0;i<100;i++){
 
-url.searchParams.set("symbol",apiSymbol);
-url.searchParams.set("interval",interval);
-url.searchParams.set("outputsize","100");
-url.searchParams.set("apikey",key);
+const open=price;
+const change=(Math.random()-.5)*1.5;
+const close=open+change;
 
-const response=await fetch(url);
+candles.push({
 
-if(!response.ok)throw new Error("API CONNECTION ERROR");
+open:open,
+close:close,
+high:Math.max(open,close)+Math.random()*.3,
+low:Math.min(open,close)-Math.random()*.3
 
-const json=await response.json();
+});
 
-if(!json.values)throw new Error(json.message||"DATA UNAVAILABLE");
+price=close;
 
-return json.values.reverse().map(c=>({
-open:Number(c.open),
-high:Number(c.high),
-low:Number(c.low),
-close:Number(c.close)
-}));
+}
+
+return candles;
+
 }
 
 async function analyze(){
-
-const key=document.getElementById("apiKey").value.trim();
-
-const symbol=document.getElementById("asset").value;
-const type=document.getElementById("marketType").value;
-const interval=document.getElementById("timeframe").value;
-
-if(!key){
-alert("𝐄𝐍𝐓𝐑𝐄𝐙 𝐕𝐎𝐓𝐑𝐄 𝐀𝐏𝐈 𝐊𝐄𝐘");
-return;
-}
-
-if(type==="OTC"){
-alert("𝐎𝐓𝐂 : 𝐂𝐄𝐓𝐓𝐄 𝐒𝐎𝐔𝐑𝐂𝐄 𝐃𝐄 𝐃𝐎𝐍𝐍É𝐄𝐒 𝐍𝐄 𝐅𝐎𝐔𝐑𝐍𝐈𝐓 𝐏𝐀𝐒 𝐋𝐄𝐒 𝐏𝐑𝐈𝐗 𝐎𝐓𝐂 𝐃𝐄 𝐏𝐎𝐂𝐊𝐄𝐓 𝐎𝐏𝐓𝐈𝐎𝐍. 𝐀𝐍𝐀𝐋𝐘𝐒𝐄 𝐍𝐎𝐍 𝐃𝐈𝐒𝐏𝐎𝐍𝐈𝐁𝐋𝐄.");
-return;
-}
 
 const btn=document.getElementById("analyze");
 const loading=document.getElementById("loading");
@@ -448,10 +478,9 @@ result.style.display="none";
 
 try{
 
-const candles=await getData(symbol,interval,key);
+await new Promise(resolve=>setTimeout(resolve,1200));
 
-if(candles.length<50)throw new Error("INSUFFICIENT DATA");
-
+const candles=generateDemoCandles();
 const prices=candles.map(c=>c.close);
 
 const last=prices.at(-1);
@@ -460,11 +489,11 @@ const r=rsi(prices);
 const e9=ema(prices.slice(-50),9);
 const e21=ema(prices.slice(-50),21);
 const e50=ema(prices.slice(-50),50);
-const m=macd(prices);
 
 const pattern=analyzeCandles(candles);
 
-let buy=0,sell=0;
+let buy=0;
+let sell=0;
 
 if(e9>e21)buy+=2;
 else sell+=2;
@@ -475,28 +504,41 @@ else sell+=2;
 if(r>50 && r<70)buy+=2;
 else if(r<50 && r>30)sell+=2;
 
-if(m>0)buy+=2;
+if(prices.at(-1)>prices.at(-2))buy+=2;
 else sell+=2;
 
-if(pattern.direction===1)buy+=2;
-if(pattern.direction===-1)sell+=2;
+if(pattern==="BULLISH ENGULFING")buy+=2;
+if(pattern==="BEARISH ENGULFING")sell+=2;
 
 let direction="𝐖𝐀𝐈𝐓";
 let css="wait";
-let score=Math.round(Math.max(buy,sell)/(buy+sell)*100);
+
+const total=buy+sell;
+
+const score=total?
+Math.round(Math.max(buy,sell)/total*100):50;
 
 if(buy>sell && score>=75){
+
 direction="𝐂𝐀𝐋𝐋 🟢";
 css="buy";
+
 }else if(sell>buy && score>=75){
+
 direction="𝐏𝐔𝐓 🔴";
 css="sell";
+
 }
+
+const symbol=document.getElementById("asset").value;
+const type=document.getElementById("marketType").value;
+const interval=document.getElementById("timeframe").value;
 
 document.getElementById("pair").textContent=
 "𝐀𝐒𝐒𝐄𝐓 : "+symbol+" | "+type;
 
 const signal=document.getElementById("signal");
+
 signal.textContent=direction;
 signal.className="action "+css;
 
@@ -504,24 +546,23 @@ document.getElementById("score").textContent=
 "𝐂𝐎𝐍𝐅𝐋𝐔𝐄𝐍𝐂𝐄 : "+score+"%";
 
 document.getElementById("reason").textContent=
-"𝐁𝐔𝐘 : "+buy+" | 𝐒𝐄𝐋𝐋 : "+sell;
+"𝐁𝐔𝐋𝐋𝐈𝐒𝐇 : "+buy+" | 𝐁𝐄𝐀𝐑𝐈𝐒𝐇 : "+sell;
 
 document.getElementById("details").innerHTML=`
 
-🕯️ 𝐂𝐀𝐍𝐃𝐋𝐄 : ${pattern.name}<br>
+🕯️ 𝐂𝐀𝐍𝐃𝐋𝐄 : ${pattern}<br>
 📊 𝐑𝐒𝐈 : ${r.toFixed(2)}<br>
 📈 𝐄𝐌𝐀 𝟗 : ${e9.toFixed(5)}<br>
 📈 𝐄𝐌𝐀 𝟐𝟏 : ${e21.toFixed(5)}<br>
 📈 𝐄𝐌𝐀 𝟓𝟎 : ${e50.toFixed(5)}<br>
-📉 𝐌𝐀𝐂𝐃 : ${m.toFixed(5)}<br>
-💰 𝐏𝐑𝐈𝐗 : ${last}<br>
+💰 𝐃𝐄𝐌𝐎 𝐏𝐑𝐈𝐂𝐄 : ${last.toFixed(5)}<br>
 ⏱️ 𝐓𝐈𝐌𝐄𝐅𝐑𝐀𝐌𝐄 : ${interval}<br>
 🛡️ 𝐌𝐎𝐃𝐄 : 𝐒𝐈𝐌𝐔𝐋𝐀𝐓𝐈𝐎𝐍
 
 `;
 
 document.getElementById("status").textContent=
-"🟢 𝐃𝐎𝐍𝐍É𝐄𝐒 𝐋𝐈𝐕𝐄 𝐑𝐄Ç𝐔𝐄𝐒";
+"🟡 𝐒𝐈𝐌𝐔𝐋𝐀𝐓𝐈𝐎𝐍 𝐌𝐎𝐃𝐄";
 
 loading.style.display="none";
 result.style.display="block";
@@ -529,18 +570,17 @@ result.style.display="block";
 }catch(error){
 
 loading.style.display="none";
-
-document.getElementById("status").textContent=
-"🔴 𝐄𝐑𝐑𝐄𝐔𝐑 𝐃𝐄 𝐂𝐎𝐍𝐍𝐄𝐗𝐈𝐎𝐍";
-
 alert(error.message);
 
 }finally{
+
 btn.disabled=false;
+
 }
 
 }
 
 </script>
+
 </body>
 </html>
