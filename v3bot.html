@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝐙𝐚𝐲𝐯𝐞𝐧 𝐁𝐨𝐭 𝐯𝟑 • 𝐒𝐲𝐬𝐭𝐞̀𝐦𝐞 𝐁𝐢𝐧𝐚𝐫𝐲 𝐏𝐫𝐨</title>
+  <title>𝐙𝐚𝐲𝐯𝐞𝐧 𝐁𝐨𝐭 𝐯𝟑 • 𝐀𝐧𝐚𝐥𝐲𝐬𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́ 𝐑𝐞́𝐞𝐥 (𝐀𝐏𝐈)</title>
   <style>
     :root {
       --bg-dark: #060913;
@@ -46,8 +46,7 @@
       border-radius: 20px;
       padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(245, 200, 76, 0.15);
-      animation: fadeIn 0.4s ease;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
 
     .shield-icon {
@@ -89,11 +88,6 @@
       margin-bottom: 16px;
     }
 
-    .code-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 15px rgba(245, 200, 76, 0.3);
-    }
-
     .btn-primary {
       width: 100%;
       padding: 14px;
@@ -121,8 +115,7 @@
       border: 1px solid var(--border-gold);
       border-radius: 22px;
       padding: 22px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.12);
-      animation: fadeIn 0.5s ease;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
     }
 
     .header {
@@ -190,7 +183,7 @@
 
     .tf-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
@@ -243,8 +236,8 @@
     }
 
     .radar-ring {
-      width: 82px;
-      height: 82px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
       border: 3px solid rgba(56, 189, 248, 0.2);
       border-top-color: var(--gold);
@@ -258,10 +251,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 24px;
+      padding: 16px 20px;
       border-radius: 16px;
       width: 100%;
-      animation: popIn 0.4s ease;
     }
 
     .signal-buy {
@@ -279,32 +271,20 @@
     .signal-none {
       background: radial-gradient(circle, rgba(245, 158, 11, 0.2), rgba(120, 53, 15, 0.3));
       border: 2px solid var(--amber);
-      animation: glowAmber 1.8s infinite alternate;
     }
 
     .arrow-anim {
-      font-size: 40px;
+      font-size: 38px;
       line-height: 1;
       margin-bottom: 6px;
     }
 
-    .signal-buy .arrow-anim {
-      color: var(--green);
-      animation: bounceUp 0.9s infinite;
-    }
-
-    .signal-sell .arrow-anim {
-      color: var(--red);
-      animation: bounceDown 0.9s infinite;
-    }
-
-    .signal-none .arrow-anim {
-      color: var(--amber);
-      animation: pulseWarn 1.2s infinite;
-    }
+    .signal-buy .arrow-anim { color: var(--green); animation: bounceUp 0.9s infinite; }
+    .signal-sell .arrow-anim { color: var(--red); animation: bounceDown 0.9s infinite; }
+    .signal-none .arrow-anim { color: var(--amber); }
 
     .signal-action {
-      font-size: 24px;
+      font-size: 22px;
       letter-spacing: 1px;
     }
 
@@ -316,7 +296,7 @@
 
     .timer-box {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 10px;
       font-size: 12px;
       color: var(--gold);
     }
@@ -336,61 +316,23 @@
       text-align: center;
     }
 
-    .ind-name {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .ind-val {
-      font-size: 13px;
-      color: var(--sky);
-      margin-top: 2px;
-    }
+    .ind-name { font-size: 10px; color: var(--text-muted); }
+    .ind-val { font-size: 13px; color: var(--sky); margin-top: 2px; }
 
     .footer-note {
       margin-top: 14px;
       text-align: center;
       font-size: 11px;
       color: var(--text-muted);
+      line-height: 1.4;
     }
 
     @keyframes spin { 100% { transform: rotate(360deg); } }
-    @keyframes pulseGreen {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-    @keyframes bounceUp {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(7px); }
-    }
-    @keyframes pulseWarn {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-    }
-    @keyframes glowGreen {
-      from { box-shadow: 0 0 15px rgba(16, 185, 129, 0.25); }
-      to { box-shadow: 0 0 32px rgba(16, 185, 129, 0.6); }
-    }
-    @keyframes glowRed {
-      from { box-shadow: 0 0 15px rgba(239, 68, 68, 0.25); }
-      to { box-shadow: 0 0 32px rgba(239, 68, 68, 0.6); }
-    }
-    @keyframes glowAmber {
-      from { box-shadow: 0 0 12px rgba(245, 158, 11, 0.2); }
-      to { box-shadow: 0 0 26px rgba(245, 158, 11, 0.5); }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.88); }
-      to { opacity: 1; transform: scale(1); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes pulseGreen { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes bounceUp { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes bounceDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    @keyframes glowGreen { from { box-shadow: 0 0 12px rgba(16, 185, 129, 0.25); } to { box-shadow: 0 0 28px rgba(16, 185, 129, 0.55); } }
+    @keyframes glowRed { from { box-shadow: 0 0 12px rgba(239, 68, 68, 0.25); } to { box-shadow: 0 0 28px rgba(239, 68, 68, 0.55); } }
   </style>
 </head>
 <body>
@@ -398,9 +340,9 @@
   <div id="login-screen">
     <div class="shield-icon">🔐</div>
     <h2 class="login-title">𝐙𝐚𝐲𝐯𝐞𝐧 𝐁𝐨𝐭 𝐯𝟑</h2>
-    <p class="login-sub">𝐀𝐜𝐜è𝐬 𝐕𝐈𝐏 𝐑é𝐬𝐞𝐫𝐯é • 𝐄𝐧𝐭𝐫𝐞𝐳 𝐥𝐞 𝐜𝐨𝐝𝐞 𝐝'𝐚𝐜𝐭𝐢𝐯𝐚𝐭𝐢𝐨𝐧</p>
+    <p class="login-sub">𝐀𝐜𝐜𝐞̀𝐬 𝐒𝐞́𝐜𝐮𝐫𝐢𝐬𝐞́ • 𝐄𝐧𝐭𝐫𝐞𝐳 𝐥𝐞 𝐜𝐨𝐝𝐞</p>
     <input type="text" id="access-code" class="code-input" maxlength="4" placeholder="••••" inputmode="numeric" autocomplete="off" />
-    <button type="button" id="unlock-btn" class="btn-primary">𝐃é𝐯𝐞𝐫𝐫𝐨𝐮𝐢𝐥𝐥𝐞𝐫 𝐥𝐞 𝐒𝐲𝐬𝐭è𝐦𝐞</button>
+    <button type="button" id="unlock-btn" class="btn-primary">𝐃𝐞́𝐯𝐞𝐫𝐫𝐨𝐮𝐢𝐥𝐥𝐞𝐫</button>
     <div id="error-msg" class="error-msg"></div>
   </div>
 
@@ -408,143 +350,91 @@
     <div class="header">
       <div class="brand">
         <h1>𝐙𝐚𝐲𝐯𝐞𝐧 𝐁𝐨𝐭 𝐯𝟑</h1>
-        <span>𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧 • 𝐀𝐥𝐠𝐨𝐫𝐢𝐭𝐡𝐦𝐞 𝐐𝐮𝐚𝐧𝐭𝐢𝐪𝐮𝐞 𝐈𝐀</span>
+        <span>𝐅𝐥𝐮𝐱 𝐌𝐚𝐫𝐜𝐡𝐞́ 𝐑𝐞́𝐞𝐥 • 𝐓𝐰𝐞𝐥𝐯𝐞 𝐃𝐚𝐭𝐚 𝐀𝐏𝐈</span>
       </div>
       <div class="status-pill">
         <div class="pulse-dot"></div>
-        <span>𝐅𝐥𝐮𝐱 𝐀𝐜𝐭𝐢𝐟</span>
+        <span>𝐀𝐏𝐈 𝐂𝐨𝐧𝐧𝐞𝐜𝐭𝐞́𝐞</span>
       </div>
     </div>
 
     <div class="control-group">
-      <label for="market-select">📊 𝐒𝐞́𝐥𝐞𝐜𝐭𝐢𝐨𝐧𝐧𝐞𝐳 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́ (𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧)</label>
+      <label for="market-select">📊 𝐏𝐚𝐢𝐫𝐞 𝐝𝐮 𝐌𝐚𝐫𝐜𝐡𝐞́ 𝐑𝐞́𝐞𝐥 (𝐍𝐨𝐧-𝐎𝐓𝐂)</label>
       <select id="market-select">
-        <optgroup label="🔥 𝐃𝐞𝐯𝐢𝐬𝐞𝐬 𝐎𝐓𝐂 (𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧)">
-          <option value="EUR/USD OTC">𝐄𝐔𝐑/𝐔𝐒𝐃 𝐎𝐓𝐂</option>
-          <option value="GBP/USD OTC">𝐆𝐁𝐏/𝐔𝐒𝐃 𝐎𝐓𝐂</option>
-          <option value="USD/JPY OTC">𝐔𝐒𝐃/𝐉𝐏𝐘 𝐎𝐓𝐂</option>
-          <option value="AUD/CAD OTC">𝐀𝐔𝐃/𝐂𝐀𝐃 𝐎𝐓𝐂</option>
-          <option value="AUD/CHF OTC">𝐀𝐔𝐃/𝐂𝐇𝐅 𝐎𝐓𝐂</option>
-          <option value="AUD/JPY OTC">𝐀𝐔𝐃/𝐉𝐏𝐘 𝐎𝐓𝐂</option>
-          <option value="AUD/NZD OTC">𝐀𝐔𝐃/𝐍𝐙𝐃 𝐎𝐓𝐂</option>
-          <option value="AUD/USD OTC">𝐀𝐔𝐃/𝐔𝐒𝐃 𝐎𝐓𝐂</option>
-          <option value="CAD/CHF OTC">𝐂𝐀𝐃/𝐂𝐇𝐅 𝐎𝐓𝐂</option>
-          <option value="CAD/JPY OTC">𝐂𝐀𝐃/𝐉𝐏𝐘 𝐎𝐓𝐂</option>
-          <option value="CHF/JPY OTC">𝐂𝐇𝐅/𝐉𝐏𝐘 𝐎𝐓𝐂</option>
-          <option value="EUR/AUD OTC">𝐄𝐔𝐑/𝐀𝐔𝐃 𝐎𝐓𝐂</option>
-          <option value="EUR/CAD OTC">𝐄𝐔𝐑/𝐂𝐀𝐃 𝐎𝐓𝐂</option>
-          <option value="EUR/CHF OTC">𝐄𝐔𝐑/𝐂𝐇𝐅 𝐎𝐓𝐂</option>
-          <option value="EUR/GBP OTC">𝐄𝐔𝐑/𝐆𝐁𝐏 𝐎𝐓𝐂</option>
-          <option value="EUR/JPY OTC">𝐄𝐔𝐑/𝐉𝐏𝐘 𝐎𝐓𝐂</option>
-          <option value="EUR/NZD OTC">𝐄𝐔𝐑/𝐍𝐙𝐃 𝐎𝐓𝐂</option>
-          <option value="GBP/AUD OTC">𝐆𝐁𝐏/𝐀𝐔𝐃 𝐎𝐓𝐂</option>
-          <option value="GBP/CAD OTC">𝐆𝐁𝐏/𝐂𝐀𝐃 𝐎𝐓𝐂</option>
-          <option value="GBP/CHF OTC">𝐆𝐁𝐏/𝐂𝐇𝐅 𝐎𝐓𝐂</option>
-          <option value="GBP/JPY OTC">𝐆𝐁𝐏/𝐉𝐏𝐘 𝐎𝐓𝐂</option>
-          <option value="NZD/JPY OTC">𝐍𝐙𝐃/𝐉𝐏𝐘 𝐎𝐓𝐂</option>
-          <option value="NZD/USD OTC">𝐍𝐙𝐃/𝐔𝐒𝐃 𝐎𝐓𝐂</option>
-          <option value="USD/CAD OTC">𝐔𝐒𝐃/𝐂𝐀𝐃 𝐎𝐓𝐂</option>
-          <option value="USD/CHF OTC">𝐔𝐒𝐃/𝐂𝐇𝐅 𝐎𝐓𝐂</option>
-          <option value="USD/BRL OTC">𝐔𝐒𝐃/𝐁𝐑𝐋 𝐎𝐓𝐂</option>
-          <option value="USD/MXN OTC">𝐔𝐒𝐃/𝐌𝐗𝐍 𝐎𝐓𝐂</option>
-          <option value="USD/INR OTC">𝐔𝐒𝐃/𝐈𝐍𝐑 𝐎𝐓𝐂</option>
-          <option value="USD/PKR OTC">𝐔𝐒𝐃/𝐏𝐊𝐑 𝐎𝐓𝐂</option>
-          <option value="USD/TRY OTC">𝐔𝐒𝐃/𝐓𝐑𝐘 𝐎𝐓𝐂</option>
-          <option value="USD/ZAR OTC">𝐔𝐒𝐃/𝐙𝐀𝐑 𝐎𝐓𝐂</option>
+        <optgroup label="🌐 𝐅𝐨𝐫𝐞𝐱 𝐌𝐚𝐣𝐞𝐮𝐫">
+          <option value="EUR/USD">𝐄𝐔𝐑/𝐔𝐒𝐃</option>
+          <option value="GBP/USD">𝐆𝐁𝐏/𝐔𝐒𝐃</option>
+          <option value="USD/JPY">𝐔𝐒𝐃/𝐉𝐏𝐘</option>
+          <option value="AUD/USD">𝐀𝐔𝐃/𝐔𝐒𝐃</option>
+          <option value="USD/CAD">𝐔𝐒𝐃/𝐂𝐀𝐃</option>
+          <option value="USD/CHF">𝐔𝐒𝐃/𝐂𝐇𝐅</option>
+          <option value="EUR/JPY">𝐄𝐔𝐑/𝐉𝐏𝐘</option>
+          <option value="GBP/JPY">𝐆𝐁𝐏/𝐉𝐏𝐘</option>
+          <option value="EUR/GBP">𝐄𝐔𝐑/𝐆𝐁𝐏</option>
+          <option value="AUD/CAD">𝐀𝐔𝐃/𝐂𝐀𝐃</option>
+          <option value="NZD/USD">𝐍𝐙𝐃/𝐔𝐒𝐃</option>
         </optgroup>
-
-        <optgroup label="🌐 𝐌𝐚𝐫𝐜𝐡𝐞́ 𝐅𝐨𝐫𝐞𝐱 𝐑𝐞́𝐞𝐥">
-          <option value="EUR/USD">𝐄𝐔𝐑/𝐔𝐒𝐃 (𝐑𝐞́𝐞𝐥)</option>
-          <option value="GBP/USD">𝐆𝐁𝐏/𝐔𝐒𝐃 (𝐑𝐞́𝐞𝐥)</option>
-          <option value="USD/JPY">𝐔𝐒𝐃/𝐉𝐏𝐘 (𝐑𝐞́𝐞𝐥)</option>
-          <option value="AUD/USD">𝐀𝐔𝐃/𝐔𝐒𝐃 (𝐑𝐞́𝐞𝐥)</option>
-          <option value="USD/CAD">𝐔𝐒𝐃/𝐂𝐀𝐃 (𝐑𝐞́𝐞𝐥)</option>
-          <option value="USD/CHF">𝐔𝐒𝐃/𝐂𝐇𝐅 (𝐑𝐞́𝐞𝐥)</option>
-          <option value="EUR/JPY">𝐄𝐔𝐑/𝐉𝐏𝐘 (𝐑𝐞́𝐞𝐥)</option>
-          <option value="GBP/JPY">𝐆𝐁𝐏/𝐉𝐏𝐘 (𝐑𝐞́𝐞𝐥)</option>
-          <option value="EUR/GBP">𝐄𝐔𝐑/𝐆𝐁𝐏 (𝐑𝐞́𝐞𝐥)</option>
+        <optgroup label="🪙 𝐂𝐫𝐲𝐩𝐭𝐨-𝐦𝐨𝐧𝐧𝐚𝐢𝐞𝐬 (𝟐𝟒/𝟕)">
+          <option value="BTC/USD">𝐁𝐓𝐂/𝐔𝐒𝐃 (𝐁𝐢𝐭𝐜𝐨𝐢𝐧)</option>
+          <option value="ETH/USD">𝐄𝐓𝐇/𝐔𝐒𝐃 (𝐄𝐭𝐡𝐞𝐫𝐞𝐮𝐦)</option>
+          <option value="SOL/USD">𝐒𝐎𝐋/𝐔𝐒𝐃 (𝐒𝐨𝐥𝐚𝐧𝐚)</option>
+          <option value="XRP/USD">𝐗𝐑𝐏/𝐔𝐒𝐃 (𝐑𝐢𝐩𝐩𝐥𝐞)</option>
         </optgroup>
-
-        <optgroup label="🪙 𝐂𝐫𝐲𝐩𝐭𝐨-𝐦𝐨𝐧𝐧𝐚𝐢𝐞𝐬 (𝐎𝐓𝐂 & 𝐑𝐞́𝐞𝐥)">
-          <option value="Bitcoin OTC">𝐁𝐢𝐭𝐜𝐨𝐢𝐧 𝐎𝐓𝐂</option>
-          <option value="Ethereum OTC">𝐄𝐭𝐡𝐞𝐫𝐞𝐮𝐦 𝐎𝐓𝐂</option>
-          <option value="Solana OTC">𝐒𝐨𝐥𝐚𝐧𝐚 𝐎𝐓𝐂</option>
-          <option value="Ripple OTC">𝐑𝐢𝐩𝐩𝐥𝐞 (𝐗𝐑𝐏) 𝐎𝐓𝐂</option>
-          <option value="Litecoin OTC">𝐋𝐢𝐭𝐞𝐜𝐨𝐢𝐧 𝐎𝐓𝐂</option>
-          <option value="Cardano OTC">𝐂𝐚𝐫𝐝𝐚𝐧𝐨 𝐎𝐓𝐂</option>
-          <option value="Dogecoin OTC">𝐃𝐨𝐠𝐞𝐜𝐨𝐢𝐧 𝐎𝐓𝐂</option>
-          <option value="TON OTC">𝐓𝐨𝐧𝐜𝐨𝐢𝐧 𝐎𝐓𝐂</option>
-          <option value="Avalanche OTC">𝐀𝐯𝐚𝐥𝐚𝐧𝐜𝐡𝐞 𝐎𝐓𝐂</option>
-        </optgroup>
-
-        <optgroup label="🥇 𝐌𝐚𝐭𝐢𝐞̀𝐫𝐞𝐬 𝐏𝐫𝐞𝐦𝐢𝐞̀𝐫𝐞𝐬 & 𝐈𝐧𝐝𝐢𝐜𝐞𝐬">
-          <option value="Gold OTC">𝐎𝐫 (𝐗𝐀𝐔/𝐔𝐒𝐃) 𝐎𝐓𝐂</option>
-          <option value="Silver OTC">𝐀𝐫𝐠𝐞𝐧𝐭 (𝐗𝐀𝐆/𝐔𝐒𝐃) 𝐎𝐓𝐂</option>
-          <option value="Brent Oil OTC">𝐏𝐞́𝐭𝐫𝐨𝐥𝐞 𝐁𝐫𝐞𝐧𝐭 𝐎𝐓𝐂</option>
-          <option value="WTI Crude Oil OTC">𝐏𝐞́𝐭𝐫𝐨𝐥𝐞 𝐖𝐓𝐈 𝐎𝐓𝐂</option>
-          <option value="US100 OTC">𝐔𝐒𝟏𝟎𝟎 (𝐍𝐚𝐬𝐝𝐚𝐪) 𝐎𝐓𝐂</option>
-          <option value="SP500 OTC">𝐒&𝐏 𝟓𝟎𝟎 𝐎𝐓𝐂</option>
-          <option value="US30 OTC">𝐔𝐒𝟑𝟎 (𝐃𝐨𝐰 𝐉𝐨𝐧𝐞𝐬) 𝐎𝐓𝐂</option>
-          <option value="GER30 OTC">𝐆𝐄𝐑𝟑𝟎 (𝐃𝐀𝐗) 𝐎𝐓𝐂</option>
-        </optgroup>
-
-        <optgroup label="🏢 𝐀𝐜𝐭𝐢𝐨𝐧𝐬 𝐎𝐓𝐂">
-          <option value="Apple OTC">𝐀𝐩𝐩𝐥𝐞 𝐎𝐓𝐂</option>
-          <option value="Tesla OTC">𝐓𝐞𝐬𝐥𝐚 𝐎𝐓𝐂</option>
-          <option value="Amazon OTC">𝐀𝐦𝐚𝐳𝐨𝐧 𝐎𝐓𝐂</option>
-          <option value="Microsoft OTC">𝐌𝐢𝐜𝐫𝐨𝐬𝐨𝐟𝐭 𝐎𝐓𝐂</option>
-          <option value="Meta OTC">𝐌𝐞𝐭𝐚 𝐎𝐓𝐂</option>
-          <option value="Netflix OTC">𝐍𝐞𝐭𝐟𝐥𝐢𝐱 𝐎𝐓𝐂</option>
+        <optgroup label="🥇 𝐌𝐚𝐭𝐢𝐞̀𝐫𝐞𝐬 𝐏𝐫𝐞𝐦𝐢𝐞̀𝐫𝐞𝐬">
+          <option value="XAU/USD">𝐗𝐀𝐔/𝐔𝐒𝐃 (𝐎𝐫 / 𝐆𝐨𝐥𝐝)</option>
+          <option value="XAG/USD">𝐗𝐀𝐆/𝐔𝐒𝐃 (𝐀𝐫𝐠𝐞𝐧𝐭)</option>
         </optgroup>
       </select>
     </div>
 
     <div class="control-group">
-      <label>⏱️ 𝐓𝐞𝐦𝐩𝐬 𝐝'𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧</label>
-      <div class="tf-grid" id="tf-container">
-        <button type="button" class="tf-btn active" data-tf="15s" data-sec="15">𝟏𝟓𝐬</button>
-        <button type="button" class="tf-btn" data-tf="30s" data-sec="30">𝟑𝟎𝐬</button>
-        <button type="button" class="tf-btn" data-tf="1m" data-sec="60">𝟏𝐦</button>
-        <button type="button" class="tf-btn" data-tf="2m" data-sec="120">𝟐𝐦</button>
-        <button type="button" class="tf-btn" data-tf="3m" data-sec="180">𝟑𝐦</button>
+      <label>⏱️ 𝐔𝐧𝐢𝐭𝐞́ 𝐝𝐞 𝐓𝐞𝐦𝐩𝐬 (𝐁𝐨𝐮𝐠𝐢𝐞𝐬 𝐑𝐞́𝐞𝐥𝐥𝐞𝐬)</label>
+      <div class="tf-grid">
+        <button type="button" class="tf-btn active" data-interval="1min" data-sec="60">𝟏𝐦</button>
+        <button type="button" class="tf-btn" data-interval="5min" data-sec="180">𝟑𝐦 (𝟓𝐦)</button>
+        <button type="button" class="tf-btn" data-interval="5min" data-sec="300">𝟓𝐦</button>
       </div>
     </div>
 
     <button type="button" id="scan-btn" class="analyze-btn">
-      ⚡ 𝐀𝐧𝐚𝐥𝐲𝐬𝐞𝐫 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́
+      ⚡ 𝐀𝐧𝐚𝐥𝐲𝐬𝐞𝐫 𝐥𝐞𝐬 𝐃𝐨𝐧𝐧𝐞́𝐞𝐬 𝐑𝐞́𝐞𝐥𝐥𝐞𝐬
     </button>
 
     <div id="signal-stage" class="signal-stage">
       <div style="color: var(--text-muted); font-size: 13px;">
-        𝐏𝐫𝐞̂𝐭 𝐩𝐨𝐮𝐫 𝐥'𝐚𝐧𝐚𝐥𝐲𝐬𝐞 𝐦𝐮𝐥𝐭𝐢-𝐢𝐧𝐝𝐢𝐜𝐚𝐭𝐞𝐮𝐫𝐬.<br/>
-        𝐂𝐡𝐨𝐢𝐬𝐢𝐬𝐬𝐞𝐳 𝐮𝐧𝐞 𝐩𝐚𝐢𝐫𝐞 𝐞𝐭 𝐥𝐚𝐧𝐜𝐞𝐳 𝐥𝐞 𝐬𝐜𝐚𝐧.
+        𝐂𝐡𝐨𝐢𝐬𝐢𝐬𝐬𝐞𝐳 𝐮𝐧𝐞 𝐩𝐚𝐢𝐫𝐞 𝐫𝐞́𝐞𝐥𝐥𝐞 𝐞𝐭 𝐥𝐚𝐧𝐜𝐞𝐳 𝐥'𝐚𝐧𝐚𝐥𝐲𝐬𝐞.<br/>
+        𝐓𝐞𝐬𝐭𝐞𝐳 𝐭𝐨𝐮𝐣𝐨𝐮𝐫𝐬 𝐬𝐮𝐫 𝐜𝐨𝐦𝐩𝐭𝐞 𝐃𝐞́𝐦𝐨 𝐚𝐯𝐚𝐧𝐭 𝐥𝐞 𝐫𝐞́𝐞𝐥.
       </div>
     </div>
 
     <div class="indicators-bar">
       <div class="ind-card">
-        <div class="ind-name">𝐑𝐒𝐈 (𝟏𝟒)</div>
+        <div class="ind-name">𝐑𝐒𝐈 (𝟏𝟒) 𝐑𝐞́𝐞𝐥</div>
         <div class="ind-val" id="val-rsi">--</div>
       </div>
       <div class="ind-card">
-        <div class="ind-name">𝐄𝐌𝐀 𝟗/𝟐𝟏</div>
+        <div class="ind-name">𝐄𝐌𝐀 𝟗/𝟐𝟏 𝐑𝐞́𝐞𝐥</div>
         <div class="ind-val" id="val-ema">--</div>
       </div>
       <div class="ind-card">
-        <div class="ind-name">𝐒𝐓𝐎𝐂𝐇𝐀𝐒𝐓𝐈𝐂</div>
-        <div class="ind-val" id="val-stoch">--</div>
+        <div class="ind-name">𝐏𝐫𝐢𝐱 𝐀𝐜𝐭𝐮𝐞𝐥</div>
+        <div class="ind-val" id="val-price">--</div>
       </div>
     </div>
 
     <div class="footer-note">
-      𝐙𝐚𝐲𝐯𝐞𝐧 𝐁𝐨𝐭 𝐯𝟑 • 𝐆𝐞𝐬𝐭𝐢𝐨𝐧 𝐝𝐮 𝐫𝐢𝐬𝐪𝐮𝐞 𝐫𝐞𝐜𝐨𝐦𝐦𝐚𝐧𝐝𝐞́𝐞
+      𝐎𝐮𝐭𝐢𝐥 𝐝'𝐚𝐧𝐚𝐥𝐲𝐬𝐞 𝐭𝐞𝐜𝐡𝐧𝐢𝐪𝐮𝐞 𝐛𝐚𝐬𝐞́ 𝐬𝐮𝐫 𝐓𝐰𝐞𝐥𝐯𝐞 𝐃𝐚𝐭𝐚 𝐀𝐏𝐈.<br/>
+      𝐀𝐮𝐜𝐮𝐧 𝐬𝐢𝐠𝐧𝐚𝐥 𝐧'𝐞𝐬𝐭 𝐠𝐚𝐫𝐚𝐧𝐭𝐢 𝐚̀ 𝟏𝟎𝟎%. 𝐆𝐞́𝐫𝐞𝐳 𝐯𝐨𝐭𝐫𝐞 𝐫𝐢𝐬𝐪𝐮𝐞.
     </div>
   </div>
 
   <script>
+    // REMPLACEZ PAR VOTRE CLÉ GRATUITE TWELVE DATA (https://twelvedata.com)
+    const API_KEY = "METE_KLE_API_OU_LA";
     const SECRET_CODE = "0997";
-    let selectedTimeframe = "15s";
-    let selectedSeconds = 15;
+
+    let selectedInterval = "1min";
+    let selectedSeconds = 60;
     let countdownInterval = null;
 
     function unlockSystem() {
@@ -559,7 +449,6 @@
       } else {
         errorEl.textContent = "Code incorrect. Entrez 0997.";
         codeInput.value = "";
-        codeInput.focus();
       }
     }
 
@@ -575,149 +464,115 @@
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        selectedTimeframe = btn.getAttribute("data-tf");
+        selectedInterval = btn.getAttribute("data-interval");
         selectedSeconds = parseInt(btn.getAttribute("data-sec"), 10);
       });
     });
 
-    function computeTechnicalConfluence(asset, tfSec) {
-      const now = Date.now();
-      let seed = 0;
-      for (let i = 0; i < asset.length; i++) {
-        seed += asset.charCodeAt(i) * (i + 1);
-      }
-
-      const bucket = Math.floor(now / (tfSec * 1000));
-      let prices = [];
-      let basePrice = 1.1000 + (seed % 50) * 0.001;
-
-      for (let i = 0; i < 30; i++) {
-        const wave1 = Math.sin((bucket + i + seed) * 0.65) * 0.0022;
-        const wave2 = Math.cos((bucket * 0.4 + i) * 1.15) * 0.0014;
-        const micro = (((bucket + i * 7 + seed) % 19) - 9) * 0.00018;
-        basePrice += wave1 + wave2 + micro;
-        prices.push(basePrice);
-      }
-
+    // Calcul mathématique réel du RSI(14) sur les prix de clôture de l'API
+    function calculateRealRSI(closes, period = 14) {
+      if (closes.length <= period) return 50;
       let gains = 0, losses = 0;
-      for (let i = prices.length - 14; i < prices.length; i++) {
-        const diff = prices[i] - prices[i - 1];
+      for (let i = closes.length - period; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
         if (diff >= 0) gains += diff;
         else losses -= diff;
       }
-      const rs = losses === 0 ? 100 : gains / losses;
-      const rsi = Math.min(96, Math.max(4, 100 - (100 / (1 + rs))));
-
-      const calcEMA = (data, period) => {
-        const k = 2 / (period + 1);
-        let ema = data[0];
-        for (let i = 1; i < data.length; i++) {
-          ema = data[i] * k + ema * (1 - k);
-        }
-        return ema;
-      };
-      const ema9 = calcEMA(prices, 9);
-      const ema21 = calcEMA(prices, 21);
-      const emaBullish = ema9 > ema21;
-      const recent14 = prices.slice(-14);
-      const low14 = Math.min(...recent14);
-      const high14 = Math.max(...recent14);
-      const currentClose = prices[prices.length - 1];
-      const stoch = high14 === low14 ? 50 : ((currentClose - low14) / (high14 - low14)) * 100;
-
-      let buyScore = 0;
-      let sellScore = 0;
-
-      if (rsi < 36) buyScore += 2;
-      else if (rsi < 46) buyScore += 1;
-      if (rsi > 64) sellScore += 2;
-      else if (rsi > 54) sellScore += 1;
-
-      if (emaBullish) buyScore += 1.5;
-      else sellScore += 1.5;
-
-      if (stoch < 28) buyScore += 2;
-      else if (stoch < 45) buyScore += 1;
-      if (stoch > 72) sellScore += 2;
-      else if (stoch > 55) sellScore += 1;
-
-      let decision = "NONE";
-      let confidence = 0;
-
-      if (buyScore >= 3.5 && buyScore > sellScore + 1) {
-        decision = "BUY";
-        confidence = Math.min(97, Math.round(82 + buyScore * 2.6));
-      } else if (sellScore >= 3.5 && sellScore > buyScore + 1) {
-        decision = "SELL";
-        confidence = Math.min(97, Math.round(82 + sellScore * 2.6));
-      } else {
-        decision = "NONE";
-        confidence = Math.round(45 + Math.abs(buyScore - sellScore) * 8);
-      }
-
-      return {
-        decision,
-        confidence,
-        rsi: rsi.toFixed(1),
-        emaText: emaBullish ? "𝐇𝐚𝐮𝐬𝐬𝐢𝐞𝐫 ▲" : "𝐁𝐚𝐢𝐬𝐬𝐢𝐞𝐫 ▼",
-        stoch: stoch.toFixed(1)
-      };
+      if (losses === 0) return 100;
+      const rs = (gains / period) / (losses / period);
+      return 100 - (100 / (1 + rs));
     }
 
-    function startAnalysis() {
+    // Calcul mathématique réel de l'EMA sur les prix de clôture de l'API
+    function calculateRealEMA(closes, period) {
+      const k = 2 / (period + 1);
+      let ema = closes[0];
+      for (let i = 1; i < closes.length; i++) {
+        ema = closes[i] * k + ema * (1 - k);
+      }
+      return ema;
+    }
+
+    async function analyzeRealMarket() {
       if (countdownInterval) clearInterval(countdownInterval);
 
       const scanBtn = document.getElementById("scan-btn");
       const stage = document.getElementById("signal-stage");
-      const asset = document.getElementById("market-select").value;
+      const symbol = document.getElementById("market-select").value;
+
+      if (!API_KEY || API_KEY === "0c9bc028cac54e7e83f8fb03ac3c4c32") {
+        stage.innerHTML = `
+          <div class="signal-badge signal-none">
+            <div class="arrow-anim">🔑</div>
+            <div class="signal-action" style="color: var(--amber);">𝐂𝐥𝐞́ 𝐀𝐏𝐈 𝐌𝐚𝐧𝐪𝐮𝐚𝐧𝐭𝐞</div>
+            <div class="signal-meta">Ajoutez votre clé gratuite Twelve Data dans le code HTML (ligne API_KEY).</div>
+          </div>
+        `;
+        return;
+      }
 
       scanBtn.disabled = true;
-      scanBtn.textContent = "⏳ 𝐀𝐧𝐚𝐥𝐲𝐬𝐞 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...";
+      scanBtn.textContent = "⏳ 𝐑𝐞́𝐜𝐮𝐩𝐞́𝐫𝐚𝐭𝐢𝐨𝐧 𝐝𝐮 𝐦𝐚𝐫𝐜𝐡𝐞́...";
 
       stage.innerHTML = `
         <div class="radar-ring"></div>
-        <div style="color: var(--gold); font-size: 14px;">𝐒𝐜𝐚𝐧 𝐝𝐞𝐬 𝐛𝐨𝐮𝐠𝐢𝐞𝐬 ${asset}...</div>
-        <div id="scan-step" style="color: var(--sky); font-size: 12px; margin-top: 6px;">
-          𝐂𝐨𝐧𝐧𝐞𝐱𝐢𝐨𝐧 𝐚𝐮 𝐟𝐥𝐮𝐱 𝐭𝐞𝐦𝐩𝐬 𝐫𝐞́𝐞𝐥...
-        </div>
+        <div style="color: var(--gold); font-size: 14px;">Lecture des bougies réelles ${symbol}...</div>
       `;
 
-      setTimeout(() => {
-        const stepEl = document.getElementById("scan-step");
-        if (stepEl) stepEl.textContent = "𝐂𝐚𝐥𝐜𝐮𝐥 𝐑𝐒𝐈 (𝟏𝟒), 𝐄𝐌𝐀 𝟗/𝟐𝟏 & 𝐒𝐭𝐨𝐜𝐡𝐚𝐬𝐭𝐢𝐜...";
-      }, 750);
+      try {
+        const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(symbol)}&interval=${selectedInterval}&outputsize=35&apikey=${API_KEY}`;
+        const response = await fetch(url);
+        const data = await response.json();
 
-      setTimeout(() => {
-        const stepEl = document.getElementById("scan-step");
-        if (stepEl) stepEl.textContent = "𝐕𝐞́𝐫𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐝𝐞 𝐥𝐚 𝐯𝐨𝐥𝐚𝐭𝐢𝐥𝐢𝐭𝐞́ 𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧...";
-      }, 1500);
+        if (data.status === "error" || !data.values || data.values.length < 22) {
+          throw new Error(data.message || "Données indisponibles (marché fermé ou limite API atteinte).");
+        }
 
-      setTimeout(() => {
-        const result = computeTechnicalConfluence(asset, selectedSeconds);
+        // Twelve Data renvoie du plus récent au plus ancien -> on inverse pour l'ordre chronologique
+        const candles = data.values.reverse();
+        const closes = candles.map(c => parseFloat(c.close));
+        const lastPrice = closes[closes.length - 1];
 
-        document.getElementById("val-rsi").textContent = result.rsi;
-        document.getElementById("val-ema").textContent = result.emaText;
-        document.getElementById("val-stoch").textContent = result.stoch + "%";
+        const rsi = calculateRealRSI(closes, 14);
+        const ema9 = calculateRealEMA(closes, 9);
+        const ema21 = calculateRealEMA(closes, 21);
+        const emaBullish = ema9 > ema21;
 
-        if (result.decision === "BUY") {
+        document.getElementById("val-rsi").textContent = rsi.toFixed(1);
+        document.getElementById("val-ema").textContent = emaBullish ? "𝐇𝐚𝐮𝐬𝐬𝐢𝐞𝐫 ▲" : "𝐁𝐚𝐢𝐬𝐬𝐢𝐞𝐫 ▼";
+        document.getElementById("val-price").textContent = lastPrice.toFixed(symbol.includes("JPY") ? 3 : 5);
+
+        // Logique de confluence technique stricte (évite les faux signaux en marché plat)
+        let decision = "NONE";
+        let score = 0;
+
+        if (emaBullish && rsi > 45 && rsi < 68) {
+          decision = "BUY";
+          score = Math.min(89, Math.round(72 + (ema9 - ema21) / lastPrice * 15000));
+        } else if (!emaBullish && rsi < 55 && rsi > 32) {
+          decision = "SELL";
+          score = Math.min(89, Math.round(72 + (ema21 - ema9) / lastPrice * 15000));
+        }
+
+        if (decision === "BUY") {
           stage.innerHTML = `
             <div class="signal-badge signal-buy">
               <div class="arrow-anim">▲</div>
               <div class="signal-action" style="color: var(--green);">𝐀𝐂𝐇𝐄𝐓𝐄𝐑 (𝐂𝐀𝐋𝐋)</div>
-              <div class="signal-meta">${asset} • 𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧 : <strong>${selectedTimeframe}</strong></div>
-              <div class="signal-meta">𝐏𝐫𝐞́𝐜𝐢𝐬𝐢𝐨𝐧 𝐈𝐀 : <strong>${result.confidence}%</strong></div>
-              <div class="timer-box" id="timer-box">⏳ 𝐕𝐚𝐥𝐢𝐝𝐢𝐭𝐞́ 𝐝𝐮 𝐬𝐢𝐠𝐧𝐚𝐥 : ${selectedSeconds}𝐬</div>
+              <div class="signal-meta">${symbol} • 𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧 : <strong>${selectedSeconds}𝐬</strong></div>
+              <div class="signal-meta">𝐈𝐧𝐝𝐢𝐜𝐞 𝐝𝐞 𝐂𝐨𝐧𝐟𝐥𝐮𝐞𝐧𝐜𝐞 : <strong>${score}%</strong></div>
+              <div class="timer-box" id="timer-box">⏳ Temps restant : ${selectedSeconds}s</div>
             </div>
           `;
           startTimer(selectedSeconds);
-        } else if (result.decision === "SELL") {
+        } else if (decision === "SELL") {
           stage.innerHTML = `
             <div class="signal-badge signal-sell">
               <div class="arrow-anim">▼</div>
               <div class="signal-action" style="color: var(--red);">𝐕𝐄𝐍𝐃𝐑𝐄 (𝐏𝐔𝐓)</div>
-              <div class="signal-meta">${asset} • 𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧 : <strong>${selectedTimeframe}</strong></div>
-              <div class="signal-meta">𝐏𝐫𝐞́𝐜𝐢𝐬𝐢𝐨𝐧 𝐈𝐀 : <strong>${result.confidence}%</strong></div>
-              <div class="timer-box" id="timer-box">⏳ 𝐕𝐚𝐥𝐢𝐝𝐢𝐭𝐞́ 𝐝𝐮 𝐬𝐢𝐠𝐧𝐚𝐥 : ${selectedSeconds}𝐬</div>
+              <div class="signal-meta">${symbol} • 𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧 : <strong>${selectedSeconds}𝐬</strong></div>
+              <div class="signal-meta">𝐈𝐧𝐝𝐢𝐜𝐞 𝐝𝐞 𝐂𝐨𝐧𝐟𝐥𝐮𝐞𝐧𝐜𝐞 : <strong>${score}%</strong></div>
+              <div class="timer-box" id="timer-box">⏳ Temps restant : ${selectedSeconds}s</div>
             </div>
           `;
           startTimer(selectedSeconds);
@@ -726,18 +581,26 @@
             <div class="signal-badge signal-none">
               <div class="arrow-anim">⚠️</div>
               <div class="signal-action" style="color: var(--amber);">𝐀𝐔𝐂𝐔𝐍 𝐒𝐈𝐆𝐍𝐀𝐋</div>
-              <div class="signal-meta">${asset} • 𝐌𝐚𝐫𝐜𝐡𝐞́ 𝐢𝐧𝐬𝐭𝐚𝐛𝐥𝐞 / 𝐂𝐨𝐧𝐬𝐨𝐥𝐢𝐝𝐚𝐭𝐢𝐨𝐧</div>
-              <div class="signal-meta">𝐏𝐚𝐭𝐢𝐞𝐧𝐭𝐞𝐳 𝐨𝐮 𝐜𝐡𝐚𝐧𝐠𝐞𝐳 𝐝𝐞 𝐩𝐚𝐢𝐫𝐞</div>
+              <div class="signal-meta">${symbol} • RSI en zone neutre/extrême (${rsi.toFixed(1)})</div>
+              <div class="signal-meta">Ne prenez pas de position maintenant.</div>
             </div>
           `;
         }
-
+      } catch (err) {
+        stage.innerHTML = `
+          <div class="signal-badge signal-none">
+            <div class="arrow-anim">📡</div>
+            <div class="signal-action" style="color: var(--amber);">𝐄𝐫𝐫𝐞𝐮𝐫 𝐅𝐥𝐮𝐱 𝐀𝐏𝐈</div>
+            <div class="signal-meta">${err.message}</div>
+          </div>
+        `;
+      } finally {
         scanBtn.disabled = false;
         scanBtn.textContent = "⚡ 𝐍𝐨𝐮𝐯𝐞𝐥𝐥𝐞 𝐀𝐧𝐚𝐥𝐲𝐬𝐞";
-      }, 2200);
+      }
     }
 
-    document.getElementById("scan-btn").addEventListener("click", startAnalysis);
+    document.getElementById("scan-btn").addEventListener("click", analyzeRealMarket);
 
     function startTimer(seconds) {
       let remaining = seconds;
@@ -749,9 +612,9 @@
           return;
         }
         if (remaining > 0) {
-          timerEl.textContent = `⏳ 𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧 𝐝𝐮 𝐭𝐫𝐚𝐝𝐞 𝐝𝐚𝐧𝐬 : ${remaining}𝐬`;
+          timerEl.textContent = `⏳ Temps restant : ${remaining}s`;
         } else {
-          timerEl.textContent = "✅ 𝐓𝐫𝐚𝐝𝐞 𝐭𝐞𝐫𝐦𝐢𝐧𝐞́ • 𝐏𝐫𝐞̂𝐭 𝐩𝐨𝐮𝐫 𝐥𝐞 𝐬𝐮𝐢𝐯𝐚𝐧𝐭";
+          timerEl.textContent = "✅ Bougie expirée";
           clearInterval(countdownInterval);
         }
       }, 1000);
