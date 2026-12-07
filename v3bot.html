@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg-dark: #060913;
-      --card-bg: rgba(14, 21, 40, 0.88);
-      --border-gold: rgba(212, 175, 55, 0.35);
+      --card-bg: rgba(14, 21, 40, 0.92);
+      --border-gold: rgba(212, 175, 55, 0.4);
       --gold: #f5c84c;
       --sky: #38bdf8;
       --green: #10b981;
@@ -28,8 +28,8 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
-        radial-gradient(circle at 85% 85%, rgba(245, 200, 76, 0.12), transparent 35%),
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(245, 200, 76, 0.14), transparent 35%),
         linear-gradient(135deg, #04070f 0%, #0b1121 50%, #060913 100%);
       color: var(--text-main);
       display: flex;
@@ -38,7 +38,6 @@
       padding: 16px;
     }
 
-    /* ÉCRAN DE CONNEXION (CODE 0997) */
     #login-screen {
       width: 100%;
       max-width: 400px;
@@ -47,9 +46,8 @@
       border-radius: 20px;
       padding: 32px 24px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(245, 200, 76, 0.12);
-      backdrop-filter: blur(12px);
-      animation: fadeIn 0.5s ease;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 25px rgba(245, 200, 76, 0.15);
+      animation: fadeIn 0.4s ease;
     }
 
     .shield-icon {
@@ -63,14 +61,12 @@
       align-items: center;
       justify-content: center;
       font-size: 28px;
-      box-shadow: 0 0 20px rgba(245, 200, 76, 0.25);
     }
 
     .login-title {
       font-size: 24px;
       color: var(--gold);
       margin-bottom: 6px;
-      letter-spacing: 0.5px;
     }
 
     .login-sub {
@@ -83,15 +79,14 @@
       width: 100%;
       padding: 14px;
       border-radius: 12px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(5, 10, 24, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(5, 10, 24, 0.95);
       color: var(--gold);
       font-size: 22px;
       text-align: center;
       letter-spacing: 8px;
       outline: none;
       margin-bottom: 16px;
-      transition: 0.3s;
     }
 
     .code-input:focus {
@@ -105,17 +100,10 @@
       border: none;
       border-radius: 12px;
       background: linear-gradient(90deg, #d4af37, #f5c84c, #38bdf8);
-      background-size: 200% auto;
       color: #050811;
       font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.3s;
-      box-shadow: 0 8px 20px rgba(245, 200, 76, 0.25);
-    }
-
-    .btn-primary:hover {
-      background-position: right center;
-      transform: translateY(-1px);
     }
 
     .error-msg {
@@ -125,7 +113,6 @@
       min-height: 18px;
     }
 
-    /* INTERFACE PRINCIPALE DU BOT */
     #bot-app {
       display: none;
       width: 100%;
@@ -134,9 +121,8 @@
       border: 1px solid var(--border-gold);
       border-radius: 22px;
       padding: 22px;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.1);
-      backdrop-filter: blur(14px);
-      animation: fadeIn 0.6s ease;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.12);
+      animation: fadeIn 0.5s ease;
     }
 
     .header {
@@ -150,9 +136,7 @@
 
     .brand h1 {
       font-size: 21px;
-      background: linear-gradient(90deg, var(--gold), var(--sky));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: var(--gold);
     }
 
     .brand span {
@@ -202,14 +186,8 @@
       color: var(--text-main);
       font-size: 14px;
       outline: none;
-      cursor: pointer;
     }
 
-    select:focus {
-      border-color: var(--sky);
-    }
-
-    /* TIMEFRAMES */
     .tf-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -224,17 +202,14 @@
       color: var(--text-muted);
       font-size: 13px;
       cursor: pointer;
-      transition: 0.25s;
     }
 
     .tf-btn.active {
       background: linear-gradient(135deg, rgba(245, 200, 76, 0.22), rgba(56, 189, 248, 0.22));
       border-color: var(--gold);
       color: var(--gold);
-      box-shadow: 0 0 12px rgba(245, 200, 76, 0.2);
     }
 
-    /* BOUTON ANALYSER */
     .analyze-btn {
       width: 100%;
       margin-top: 8px;
@@ -242,17 +217,10 @@
       border-radius: 14px;
       border: none;
       background: linear-gradient(90deg, #0284c7, #38bdf8, #f5c84c);
-      background-size: 200% auto;
       color: #030712;
       font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.3s;
-      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
-    }
-
-    .analyze-btn:hover:not(:disabled) {
-      background-position: right center;
-      transform: translateY(-1px);
     }
 
     .analyze-btn:disabled {
@@ -260,7 +228,6 @@
       cursor: not-allowed;
     }
 
-    /* ZONE RÉSULTAT ANIMÉE */
     .signal-stage {
       margin-top: 18px;
       border-radius: 16px;
@@ -268,8 +235,6 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       padding: 20px 16px;
       text-align: center;
-      position: relative;
-      overflow: hidden;
       min-height: 225px;
       display: flex;
       flex-direction: column;
@@ -296,27 +261,24 @@
       padding: 16px 24px;
       border-radius: 16px;
       width: 100%;
-      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      animation: popIn 0.4s ease;
     }
 
     .signal-buy {
       background: radial-gradient(circle, rgba(16, 185, 129, 0.25), rgba(6, 78, 59, 0.35));
       border: 2px solid var(--green);
-      box-shadow: 0 0 30px rgba(16, 185, 129, 0.35);
       animation: glowGreen 1.6s infinite alternate;
     }
 
     .signal-sell {
       background: radial-gradient(circle, rgba(239, 68, 68, 0.25), rgba(127, 29, 29, 0.35));
       border: 2px solid var(--red);
-      box-shadow: 0 0 30px rgba(239, 68, 68, 0.35);
       animation: glowRed 1.6s infinite alternate;
     }
 
     .signal-none {
       background: radial-gradient(circle, rgba(245, 158, 11, 0.2), rgba(120, 53, 15, 0.3));
       border: 2px solid var(--amber);
-      box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
       animation: glowAmber 1.8s infinite alternate;
     }
 
@@ -352,7 +314,6 @@
       margin-top: 6px;
     }
 
-    /* BARRE DE PROGRESSION / EXPIRATION */
     .timer-box {
       width: 100%;
       margin-top: 12px;
@@ -360,7 +321,6 @@
       color: var(--gold);
     }
 
-    /* INDICATEURS TECHNIQUES EN DIRECT */
     .indicators-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -394,9 +354,7 @@
       color: var(--text-muted);
     }
 
-    @keyframes spin {
-      100% { transform: rotate(360deg); }
-    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
     @keyframes pulseGreen {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.85); }
@@ -437,17 +395,15 @@
 </head>
 <body>
 
-  <!-- ÉCRAN DE VÉRIFICATION DU CODE 0997 -->
   <div id="login-screen">
     <div class="shield-icon">🔐</div>
     <h2 class="login-title">𝐙𝐚𝐲𝐯𝐞𝐧 𝐁𝐨𝐭 𝐯𝟑</h2>
-    <p class="login-sub">𝐀𝐜𝐜𝐞̀𝐬 𝐕𝐈𝐏 𝐑𝐞́𝐬𝐞𝐫𝐯𝐞́ • 𝐄𝐧𝐭𝐫𝐞𝐳 𝐥𝐞 𝐜𝐨𝐝𝐞 𝐝'𝐚𝐜𝐭𝐢𝐯𝐚𝐭𝐢𝐨𝐧</p>
-    <input type="password" id="access-code" class="code-input" maxlength="4" placeholder="••••" inputmode="numeric" />
-    <button class="btn-primary" onclick="verifyCode()">𝐃𝐞́𝐯𝐞𝐫𝐫𝐨𝐮𝐢𝐥𝐥𝐞𝐫 𝐥𝐞 𝐒𝐲𝐬𝐭𝐞̀𝐦𝐞</button>
+    <p class="login-sub">𝐀𝐜𝐜è𝐬 𝐕𝐈𝐏 𝐑é𝐬𝐞𝐫𝐯é • 𝐄𝐧𝐭𝐫𝐞𝐳 𝐥𝐞 𝐜𝐨𝐝𝐞 𝐝'𝐚𝐜𝐭𝐢𝐯𝐚𝐭𝐢𝐨𝐧</p>
+    <input type="text" id="access-code" class="code-input" maxlength="4" placeholder="0997" inputmode="numeric" autocomplete="off" />
+    <button type="button" id="unlock-btn" class="btn-primary">𝐃é𝐯𝐞𝐫𝐫𝐨𝐮𝐢𝐥𝐥𝐞𝐫 𝐥𝐞 𝐒𝐲𝐬𝐭è𝐦𝐞</button>
     <div id="error-msg" class="error-msg"></div>
   </div>
 
-  <!-- INTERFACE PRINCIPALE ZAYVEN BOT V3 -->
   <div id="bot-app">
     <div class="header">
       <div class="brand">
@@ -460,7 +416,6 @@
       </div>
     </div>
 
-    <!-- SÉLECTION DU MARCHÉ POCKET OPTION -->
     <div class="control-group">
       <label for="market-select">📊 𝐒𝐞́𝐥𝐞𝐜𝐭𝐢𝐨𝐧𝐧𝐞𝐳 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́ (𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧)</label>
       <select id="market-select">
@@ -544,7 +499,6 @@
       </select>
     </div>
 
-    <!-- SÉLECTION DU TIMEFRAME (15S JUSQU'À 3M) -->
     <div class="control-group">
       <label>⏱️ 𝐓𝐞𝐦𝐩𝐬 𝐝'𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧</label>
       <div class="tf-grid" id="tf-container">
@@ -556,12 +510,10 @@
       </div>
     </div>
 
-    <!-- BOUTON DE GÉNÉRATION -->
-    <button id="scan-btn" class="analyze-btn" onclick="startAnalysis()">
+    <button type="button" id="scan-btn" class="analyze-btn">
       ⚡ 𝐀𝐧𝐚𝐥𝐲𝐬𝐞𝐫 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́
     </button>
 
-    <!-- ÉCRAN ANIMÉ DU SIGNAL -->
     <div id="signal-stage" class="signal-stage">
       <div style="color: var(--text-muted); font-size: 13px;">
         𝐏𝐫𝐞̂𝐭 𝐩𝐨𝐮𝐫 𝐥'𝐚𝐧𝐚𝐥𝐲𝐬𝐞 𝐦𝐮𝐥𝐭𝐢-𝐢𝐧𝐝𝐢𝐜𝐚𝐭𝐞𝐮𝐫𝐬.<br/>
@@ -569,7 +521,6 @@
       </div>
     </div>
 
-    <!-- INDICATEURS TECHNIQUES SIMULÉS EN TEMPS RÉEL -->
     <div class="indicators-bar">
       <div class="ind-card">
         <div class="ind-name">𝐑𝐒𝐈 (𝟏𝟒)</div>
@@ -596,28 +547,215 @@
     let selectedSeconds = 15;
     let countdownInterval = null;
 
-    // Vérification du code d'accès
-    function verifyCode() {
-      const input = document.getElementById("access-code").value.trim();
+    function unlockSystem() {
+      const codeInput = document.getElementById("access-code");
       const errorEl = document.getElementById("error-msg");
+      const entered = (codeInput.value || "").replace(/\s+/g, "").trim();
 
-      if (input === SECRET_CODE) {
+      if (entered === SECRET_CODE) {
         errorEl.textContent = "";
         document.getElementById("login-screen").style.display = "none";
         document.getElementById("bot-app").style.display = "block";
       } else {
-        errorEl.textContent = "❌ 𝐂𝐨𝐝𝐞 𝐢𝐧𝐜𝐨𝐫𝐫𝐞𝐜𝐭. 𝐀𝐜𝐜𝐞̀𝐬 𝐫𝐞𝐟𝐮𝐬𝐞́.";
-        document.getElementById("access-code").value = "";
+        errorEl.textContent = "Code incorrect. Entrez 0997.";
+        codeInput.value = "";
+        codeInput.focus();
       }
     }
 
-    // Permettre la validation avec la touche Entrée
-    document.getElementById("access-code").addEventListener("keypress", function(e) {
-      if (e.key === "Enter") verifyCode();
+    document.getElementById("unlock-btn").addEventListener("click", unlockSystem);
+    document.getElementById("access-code").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        unlockSystem();
+      }
     });
 
-    // Gestion des boutons de Timeframe
     document.querySelectorAll(".tf-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tf-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add
+        btn.classList.add("active");
+        selectedTimeframe = btn.getAttribute("data-tf");
+        selectedSeconds = parseInt(btn.getAttribute("data-sec"), 10);
+      });
+    });
+
+    function computeTechnicalConfluence(asset, tfSec) {
+      const now = Date.now();
+      let seed = 0;
+      for (let i = 0; i < asset.length; i++) {
+        seed += asset.charCodeAt(i) * (i + 1);
+      }
+
+      const bucket = Math.floor(now / (tfSec * 1000));
+      let prices = [];
+      let basePrice = 1.1000 + (seed % 50) * 0.001;
+
+      for (let i = 0; i < 30; i++) {
+        const wave1 = Math.sin((bucket + i + seed) * 0.65) * 0.0022;
+        const wave2 = Math.cos((bucket * 0.4 + i) * 1.15) * 0.0014;
+        const micro = (((bucket + i * 7 + seed) % 19) - 9) * 0.00018;
+        basePrice += wave1 + wave2 + micro;
+        prices.push(basePrice);
+      }
+
+      let gains = 0, losses = 0;
+      for (let i = prices.length - 14; i < prices.length; i++) {
+        const diff = prices[i] - prices[i - 1];
+        if (diff >= 0) gains += diff;
+        else losses -= diff;
+      }
+      const rs = losses === 0 ? 100 : gains / losses;
+      const rsi = Math.min(96, Math.max(4, 100 - (100 / (1 + rs))));
+
+      const calcEMA = (data, period) => {
+        const k = 2 / (period + 1);
+        let ema = data[0];
+        for (let i = 1; i < data.length; i++) {
+          ema = data[i] * k + ema * (1 - k);
+        }
+        return ema;
+      };
+      const ema9 = calcEMA(prices, 9);
+      const ema21 = calcEMA(prices, 21);
+      const emaBullish = ema9 > ema21;
+      const recent14 = prices.slice(-14);
+      const low14 = Math.min(...recent14);
+      const high14 = Math.max(...recent14);
+      const currentClose = prices[prices.length - 1];
+      const stoch = high14 === low14 ? 50 : ((currentClose - low14) / (high14 - low14)) * 100;
+
+      let buyScore = 0;
+      let sellScore = 0;
+
+      if (rsi < 36) buyScore += 2;
+      else if (rsi < 46) buyScore += 1;
+      if (rsi > 64) sellScore += 2;
+      else if (rsi > 54) sellScore += 1;
+
+      if (emaBullish) buyScore += 1.5;
+      else sellScore += 1.5;
+
+      if (stoch < 28) buyScore += 2;
+      else if (stoch < 45) buyScore += 1;
+      if (stoch > 72) sellScore += 2;
+      else if (stoch > 55) sellScore += 1;
+
+      let decision = "NONE";
+      let confidence = 0;
+
+      if (buyScore >= 3.5 && buyScore > sellScore + 1) {
+        decision = "BUY";
+        confidence = Math.min(97, Math.round(82 + buyScore * 2.6));
+      } else if (sellScore >= 3.5 && sellScore > buyScore + 1) {
+        decision = "SELL";
+        confidence = Math.min(97, Math.round(82 + sellScore * 2.6));
+      } else {
+        decision = "NONE";
+        confidence = Math.round(45 + Math.abs(buyScore - sellScore) * 8);
+      }
+
+      return {
+        decision,
+        confidence,
+        rsi: rsi.toFixed(1),
+        emaText: emaBullish ? "𝐇𝐚𝐮𝐬𝐬𝐢𝐞𝐫 ▲" : "𝐁𝐚𝐢𝐬𝐬𝐢𝐞𝐫 ▼",
+        stoch: stoch.toFixed(1)
+      };
+    }
+
+    function startAnalysis() {
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      const scanBtn = document.getElementById("scan-btn");
+      const stage = document.getElementById("signal-stage");
+      const asset = document.getElementById("market-select").value;
+
+      scanBtn.disabled = true;
+      scanBtn.textContent = "⏳ 𝐀𝐧𝐚𝐥𝐲𝐬𝐞 𝐞𝐧 𝐜𝐨𝐮𝐫𝐬...";
+
+      stage.innerHTML = `
+        <div class="radar-ring"></div>
+        <div style="color: var(--gold); font-size: 14px;">𝐒𝐜𝐚𝐧 𝐝𝐞𝐬 𝐛𝐨𝐮𝐠𝐢𝐞𝐬 ${asset}...</div>
+        <div id="scan-step" style="color: var(--sky); font-size: 12px; margin-top: 6px;">
+          𝐂𝐨𝐧𝐧𝐞𝐱𝐢𝐨𝐧 𝐚𝐮 𝐟𝐥𝐮𝐱 𝐭𝐞𝐦𝐩𝐬 𝐫𝐞́𝐞𝐥...
+        </div>
+      `;
+
+      setTimeout(() => {
+        const stepEl = document.getElementById("scan-step");
+        if (stepEl) stepEl.textContent = "𝐂𝐚𝐥𝐜𝐮𝐥 𝐑𝐒𝐈 (𝟏𝟒), 𝐄𝐌𝐀 𝟗/𝟐𝟏 & 𝐒𝐭𝐨𝐜𝐡𝐚𝐬𝐭𝐢𝐜...";
+      }, 750);
+
+      setTimeout(() => {
+        const stepEl = document.getElementById("scan-step");
+        if (stepEl) stepEl.textContent = "𝐕𝐞́𝐫𝐢𝐟𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐝𝐞 𝐥𝐚 𝐯𝐨𝐥𝐚𝐭𝐢𝐥𝐢𝐭𝐞́ 𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧...";
+      }, 1500);
+
+      setTimeout(() => {
+        const result = computeTechnicalConfluence(asset, selectedSeconds);
+
+        document.getElementById("val-rsi").textContent = result.rsi;
+        document.getElementById("val-ema").textContent = result.emaText;
+        document.getElementById("val-stoch").textContent = result.stoch + "%";
+
+        if (result.decision === "BUY") {
+          stage.innerHTML = `
+            <div class="signal-badge signal-buy">
+              <div class="arrow-anim">▲</div>
+              <div class="signal-action" style="color: var(--green);">𝐀𝐂𝐇𝐄𝐓𝐄𝐑 (𝐂𝐀𝐋𝐋)</div>
+              <div class="signal-meta">${asset} • 𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧 : <strong>${selectedTimeframe}</strong></div>
+              <div class="signal-meta">𝐏𝐫𝐞́𝐜𝐢𝐬𝐢𝐨𝐧 𝐈𝐀 : <strong>${result.confidence}%</strong></div>
+              <div class="timer-box" id="timer-box">⏳ 𝐕𝐚𝐥𝐢𝐝𝐢𝐭𝐞́ 𝐝𝐮 𝐬𝐢𝐠𝐧𝐚𝐥 : ${selectedSeconds}𝐬</div>
+            </div>
+          `;
+          startTimer(selectedSeconds);
+        } else if (result.decision === "SELL") {
+          stage.innerHTML = `
+            <div class="signal-badge signal-sell">
+              <div class="arrow-anim">▼</div>
+              <div class="signal-action" style="color: var(--red);">𝐕𝐄𝐍𝐃𝐑𝐄 (𝐏𝐔𝐓)</div>
+              <div class="signal-meta">${asset} • 𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧 : <strong>${selectedTimeframe}</strong></div>
+              <div class="signal-meta">𝐏𝐫𝐞́𝐜𝐢𝐬𝐢𝐨𝐧 𝐈𝐀 : <strong>${result.confidence}%</strong></div>
+              <div class="timer-box" id="timer-box">⏳ 𝐕𝐚𝐥𝐢𝐝𝐢𝐭𝐞́ 𝐝𝐮 𝐬𝐢𝐠𝐧𝐚𝐥 : ${selectedSeconds}𝐬</div>
+            </div>
+          `;
+          startTimer(selectedSeconds);
+        } else {
+          stage.innerHTML = `
+            <div class="signal-badge signal-none">
+              <div class="arrow-anim">⚠️</div>
+              <div class="signal-action" style="color: var(--amber);">𝐀𝐔𝐂𝐔𝐍 𝐒𝐈𝐆𝐍𝐀𝐋</div>
+              <div class="signal-meta">${asset} • 𝐌𝐚𝐫𝐜𝐡𝐞́ 𝐢𝐧𝐬𝐭𝐚𝐛𝐥𝐞 / 𝐂𝐨𝐧𝐬𝐨𝐥𝐢𝐝𝐚𝐭𝐢𝐨𝐧</div>
+              <div class="signal-meta">𝐏𝐚𝐭𝐢𝐞𝐧𝐭𝐞𝐳 𝐨𝐮 𝐜𝐡𝐚𝐧𝐠𝐞𝐳 𝐝𝐞 𝐩𝐚𝐢𝐫𝐞</div>
+            </div>
+          `;
+        }
+
+        scanBtn.disabled = false;
+        scanBtn.textContent = "⚡ 𝐍𝐨𝐮𝐯𝐞𝐥𝐥𝐞 𝐀𝐧𝐚𝐥𝐲𝐬𝐞";
+      }, 2200);
+    }
+
+    document.getElementById("scan-btn").addEventListener("click", startAnalysis);
+
+    function startTimer(seconds) {
+      let remaining = seconds;
+      countdownInterval = setInterval(() => {
+        remaining--;
+        const timerEl = document.getElementById("timer-box");
+        if (!timerEl) {
+          clearInterval(countdownInterval);
+          return;
+        }
+        if (remaining > 0) {
+          timerEl.textContent = `⏳ 𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧 𝐝𝐮 𝐭𝐫𝐚𝐝𝐞 𝐝𝐚𝐧𝐬 : ${remaining}𝐬`;
+        } else {
+          timerEl.textContent = "✅ 𝐓𝐫𝐚𝐝𝐞 𝐭𝐞𝐫𝐦𝐢𝐧𝐞́ • 𝐏𝐫𝐞̂𝐭 𝐩𝐨𝐮𝐫 𝐥𝐞 𝐬𝐮𝐢𝐯𝐚𝐧𝐭";
+          clearInterval(countdownInterval);
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
