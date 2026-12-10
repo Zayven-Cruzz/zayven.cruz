@@ -646,4 +646,285 @@
         <div id="statLoss" class="stat-val" style="color: var(--sell);">0</div>
       </div>
       <div class="stat-box">
+           <div class="stat-lbl">𝐓𝐚𝐮𝐱 𝐝𝐞 𝐑𝐞́𝐮𝐬𝐬𝐢𝐭𝐞 (𝐒𝐢𝐦.)</div>
+        <div id="statWinRate" class="stat-val" style="color: var(--buy);">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOURNAL -->
+  <div class="card">
+    <div class="card-title">𝐉𝐎𝐔𝐑𝐍𝐀𝐋 𝐃𝐄𝐒 𝐃𝐄́𝐂𝐈𝐒𝐈𝐎𝐍𝐒 𝐃𝐔 𝐁𝐎𝐓</div>
+    <div class="table-wrap">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>𝐇𝐞𝐮𝐫𝐞</th>
+            <th>𝐌𝐚𝐫𝐜𝐡𝐞́</th>
+            <th>𝐔𝐓</th>
+            <th>𝐃𝐞́𝐜𝐢𝐬𝐢𝐨𝐧</th>
+            <th>𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞</th>
+            <th>𝐑𝐚𝐢𝐬𝐨𝐧 / 𝐅𝐢𝐥𝐭𝐫𝐞</th>
+          </tr>
+        </thead>
+        <tbody id="logBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑 • 𝐄́𝐝𝐢𝐭𝐢𝐨𝐧 𝐎𝐫, 𝐀𝐥𝐮𝐦𝐢𝐧𝐢𝐮𝐦 & 𝐍𝐨𝐢𝐫 • 𝐓𝐞𝐬𝐭𝐞𝐳 𝐭𝐨𝐮𝐣𝐨𝐮𝐫𝐬 𝐬𝐮𝐫 𝐃𝐞́𝐦𝐨 𝐚𝐯𝐚𝐧𝐭 𝐭𝐨𝐮𝐭 𝐮𝐬𝐚𝐠𝐞 𝐫𝐞́𝐞𝐥.
+  </div>
+</div>
+
+<script>
+  const ACCESS_CODE = "0997";
+
+  const state = {
+    validSignals: 0,
+    skippedSignals: 0,
+    wins: 0,
+    losses: 0,
+    autoTimer: null,
+    locked: false
+  };
+
+  // FONCTIONS CODE D'ACCÈS
+  function unlockBot() {
+    const input = document.getElementById("passInput").value.trim();
+    const err = document.getElementById("lockError");
+    if (input === ACCESS_CODE) {
+      document.getElementById("lockScreen").style.display = "none";
+      err.textContent = "";
+      document.getElementById("passInput").value = "";
+    } else {
+      err.textContent = "Code incorrect. Veuillez réessayer.";
+    }
+  }
+
+  function lockBotScreen() {
+    if (state.autoTimer) toggleAuto();
+    document.getElementById("lockScreen").style.display = "flex";
+    document.getElementById("passInput").focus();
+  }
+
+  // MOTEUR DE DONNÉES (À remplacer par un flux temps réel / WebSocket)
+  function fetchMarketCandles(asset) {
+    const candles = [];
+    let price = asset.includes("JPY") ? 154.250 : asset.includes("BTC") ? 92450.0 : asset.includes("GOLD") ? 2680.40 : 1.08500;
+    const stepScale = asset.includes("JPY") ? 0.04 : asset.includes("BTC") ? 85 : asset.includes("GOLD") ? 1.5 : 0.00025;
+
+    const isChoppyMarket = Math.random() < 0.45;
+    const trendDir = Math.random() > 0.5 ? 1 : -1;
+
+    for (let i = 0; i < 12; i++) {
+      const open = price;
+      const move = isChoppyMarket
+        ? (Math.random() - 0.5) * stepScale
+        : trendDir * (Math.random() * stepScale * 1.35) + (Math.random() - 0.5) * stepScale * 0.25;
+
+      const close = open + move;
+      const high = Math.max(open, close) + Math.random() * stepScale * 0.65;
+      const low = Math.min(open, close) - Math.random() * stepScale * 0.65;
+
+      candles.push({ open, high, low, close });
+      price = close;
+    }
+    return candles;
+  }
+
+  // MOTEUR PRICE ACTION & SCORE
+  function evaluatePriceAction(candles) {
+    const recent = candles.slice(-5);
+    const last = recent[recent.length - 1];
+
+    const netMove = last.close - recent[0].open;
+    let totalRange = 0;
+    recent.forEach(c => totalRange += Math.abs(c.close - c.open));
+    const efficiency = totalRange === 0 ? 0 : Math.abs(netMove) / totalRange;
+    const trendPass = efficiency >= 0.55;
+
+    const body = Math.abs(last.close - last.open);
+    const fullSize = last.high - last.low || 0.00001;
+    const bodyRatio = body / fullSize;
+    const momentumPass = bodyRatio >= 0.52;
+
+    const direction = netMove > 0 ? "BUY" : "SELL";
+    const upperWick = last.high - Math.max(last.open, last.close);
+    const lowerWick = Math.min(last.open, last.close) - last.low;
+    const wickPass = direction === "BUY"
+      ? upperWick < body * 0.8
+      : lowerWick < body * 0.8;
+
+    const avgSize = recent.reduce((acc, c) => acc + (c.high - c.low), 0) / recent.length;
+    const baseMinVol = avgSize > 10 ? 12 : avgSize > 0.01 ? 0.015 : 0.00015;
+    const volPass = avgSize >= baseMinVol;
+
+    let score = 0;
+    if (trendPass) score += 35;
+    if (momentumPass) score += 25;
+    if (wickPass) score += 20;
+    if (volPass) score += 20;
+
+    score = Math.min(98, Math.round(score * (0.85 + efficiency * 0.2)));
+
+    let reason = "Tous les filtres Price Action v3 sont alignés.";
+    if (!trendPass) reason = "Marché latéral / Chop détecté (pas de tendance claire).";
+    else if (!volPass) reason = "Volatilité trop faible (marché calme).";
+    else if (!momentumPass) reason = "Bougie sans élan suffisant (indécision / doji).";
+    else if (!wickPass) reason = "Forte mèche de rejet contre la direction.";
+
+    return {
+      direction,
+      score,
+      reason,
+      filters: { trendPass, momentumPass, wickPass, volPass }
+    };
+  }
+
+  function runAnalysis() {
+    const maxLoss = parseInt(document.getElementById("maxLossInput").value, 10) || 2;
+    const minConf = parseInt(document.getElementById("minConfidence").value, 10) || 75;
+    const asset = document.getElementById("assetSelect").value;
+    const tf = document.getElementById("tfSelect").value;
+
+    document.getElementById("thresholdText").textContent = minConf + "%";
+
+    if (state.losses >= maxLoss) {
+      lockSession("Limite de pertes de session atteinte (" + state.losses + "/" + maxLoss + "). Arrêt pour protéger le capital.");
+      return;
+    }
+
+    const candles = fetchMarketCandles(asset);
+    const result = evaluatePriceAction(candles);
+
+    setFilterBadge("fTrend", result.filters.trendPass);
+    setFilterBadge("fMomentum", result.filters.momentumPass);
+    setFilterBadge("fWick", result.filters.wickPass);
+    setFilterBadge("fVol", result.filters.volPass);
+    setFilterBadge("fRisk", !state.locked);
+
+    const allCriticalPass =
+      result.filters.trendPass &&
+      result.filters.momentumPass &&
+      result.filters.wickPass &&
+      result.filters.volPass;
+
+    let finalDecision = "NO_SIGNAL";
+    let displayReason = result.reason;
+
+    if (allCriticalPass && result.score >= minConf) {
+      finalDecision = result.direction;
+      state.validSignals++;
+      if (Math.random() < 0.78) state.wins++;
+      else state.losses++;
+    } else {
+      state.skippedSignals++;
+      if (allCriticalPass && result.score < minConf) {
+        displayReason = `Score de confiance (${result.score}%) inférieur au seuil (${minConf}%).`;
+      }
+    }
+
+    updateUI(finalDecision, result.score, displayReason);
+    addLog(asset, tf, finalDecision, result.score, displayReason);
+
+    if (state.losses >= maxLoss) {
+      lockSession("Limite de pertes de session atteinte (" + state.losses + "/" + maxLoss + "). Bot v3 verrouillé automatiquement.");
+    }
+  }
+
+  function updateUI(decision, score, reason) {
+    const box = document.getElementById("signalBox");
+    const label = document.getElementById("signalLabel");
+    const reasonEl = document.getElementById("signalReason");
+    const confVal = document.getElementById("confidenceVal");
+    const confBar = document.getElementById("confidenceBar");
+
+    box.className = "signal-box " + decision;
+    label.textContent = decision === "NO_SIGNAL" ? "𝐍𝐎 𝐒𝐈𝐆𝐍𝐀𝐋" : decision;
+    reasonEl.textContent = reason;
+    confVal.textContent = score + "%";
+    confBar.style.width = score + "%";
+
+    document.getElementById("statValid").textContent = state.validSignals;
+    document.getElementById("statSkipped").textContent = state.skippedSignals;
+    document.getElementById("statLoss").textContent = state.losses;
+
+    const totalCompleted = state.wins + state.losses;
+    const winRate = totalCompleted === 0 ? 0 : Math.round((state.wins / totalCompleted) * 100);
+    document.getElementById("statWinRate").textContent = winRate + "%";
+  }
+
+  function setFilterBadge(id, passed) {
+    const el = document.getElementById(id);
+    el.textContent = passed ? "VALIDÉ" : "BLOQUÉ";
+    el.className = passed ? "badge-pass" : "badge-fail";
+  }
+
+  function addLog(asset, tf, decision, score, reason) {
+    const tbody = document.getElementById("logBody");
+    const tr = document.createElement("tr");
+    const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    const color = decision === "BUY" ? "var(--buy)" : decision === "SELL" ? "var(--sell)" : "var(--gold)";
+
+    tr.innerHTML = `
+      <td>${time}</td>
+      <td>${asset}</td>
+      <td>${tf}</td>
+      <td style="font-weight:800; color:${color};">${decision === "NO_SIGNAL" ? "NO SIGNAL" : decision}</td>
+      <td>${score}%</td>
+      <td style="color:var(--aluminum-mid);">${reason}</td>
+    `;
+
+    tbody.insertBefore(tr, tbody.firstChild);
+    if (tbody.children.length > 20) tbody.removeChild(tbody.lastChild);
+  }
+
+  function lockSession(msg) {
+    state.locked = true;
+    if (state.autoTimer) toggleAuto();
+    document.getElementById("scanBtn").disabled = true;
+    document.getElementById("autoBtn").disabled = true;
+    const badge = document.getElementById("sessionStatus");
+    badge.textContent = "𝐒𝐄𝐒𝐒𝐈𝐎𝐍 𝐁𝐋𝐎𝐐𝐔𝐄́𝐄";
+    badge.classList.add("locked");
+    setFilterBadge("fRisk", false);
+    updateUI("NO_SIGNAL", 0, msg);
+  }
+
+  function toggleAuto() {
+    const btn = document.getElementById("autoBtn");
+    if (state.autoTimer) {
+      clearInterval(state.autoTimer);
+      state.autoTimer = null;
+      btn.textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐅𝐅";
+    } else {
+      runAnalysis();
+      state.autoTimer = setInterval(runAnalysis, 4000);
+      btn.textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐍 (4𝐬)";
+    }
+  }
+
+  function resetSession() {
+    if (state.autoTimer) toggleAuto();
+    state.validSignals = 0;
+    state.skippedSignals = 0;
+    state.wins = 0;
+    state.losses = 0;
+    state.locked = false;
+
+    document.getElementById("scanBtn").disabled = false;
+    document.getElementById("autoBtn").disabled = false;
+    const badge = document.getElementById("sessionStatus");
+    badge.textContent = "𝐒𝐄𝐒𝐒𝐈𝐎𝐍 𝐀𝐂𝐓𝐈𝐕𝐄";
+    badge.classList.remove("locked");
+    setFilterBadge("fRisk", true);
+
+    document.getElementById("logBody").innerHTML = "";
+    updateUI("NO_SIGNAL", 0, "Session v3 réinitialisée. Prêt pour l'analyse.");
+  }
+</script>
+
+</body>
+</html>
    
