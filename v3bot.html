@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑</title>
+  <title>𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑 — 𝐄́𝐝𝐢𝐭𝐢𝐨𝐧 𝐎𝐫 & 𝐀𝐥𝐮𝐦𝐢𝐧𝐢𝐮𝐦</title>
   <style>
     :root {
       --noir: #07080b;
-      --noir-2: #0e1117;
+      --noir-2: #0d1016;
       --aluminum-card: #151922;
       --aluminum-surface: #1d222e;
-      --aluminum-light: #cbd5e1;
-      --aluminum-mid: #8e99ab;
+      --aluminum-light: #e2e8f0;
+      --aluminum-mid: #94a3b8;
       --steel-border: #333c4e;
       --gold: #f5c542;
       --gold-bright: #ffe07d;
@@ -30,21 +30,47 @@
 
     body {
       background:
-        radial-gradient(circle at top right, rgba(245, 197, 66, 0.08), transparent 40%),
-        radial-gradient(circle at bottom left, rgba(203, 213, 225, 0.06), transparent 45%),
+        radial-gradient(circle at top right, rgba(245, 197, 66, 0.09), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(226, 232, 240, 0.06), transparent 45%),
         var(--noir);
       color: var(--aluminum-light);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       padding: 20px;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    /* ÉCRAN DE VERROUILLAGE */
+    /* FILIGRANE SUBTIL EN ARRIÈRE-PLAN */
+    .watermark {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      align-items: center;
+      justify-items: center;
+      opacity: 0.045;
+      user-select: none;
+    }
+
+    .watermark span {
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--gold);
+      transform: rotate(-24deg);
+      white-space: nowrap;
+    }
+
+    /* ÉCRAN DE VERROUILLAGE (0997) */
     .lock-screen {
       position: fixed;
       inset: 0;
-      background: rgba(7, 8, 11, 0.96);
+      background: rgba(7, 8, 11, 0.97);
       backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
@@ -58,7 +84,7 @@
       max-width: 420px;
       background: linear-gradient(145deg, #171c26, #0d1016);
       border: 1px solid rgba(245, 197, 66, 0.45);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(245, 197, 66, 0.12);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(245, 197, 66, 0.14);
       border-radius: 16px;
       padding: 28px 24px;
       text-align: center;
@@ -105,7 +131,7 @@
 
     .code-input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.2);
+      box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.22);
     }
 
     .lock-error {
@@ -116,17 +142,19 @@
       font-weight: 600;
     }
 
-    /* APPLICATION PRINCIPALE */
+    /* CONTENEUR PRINCIPAL */
     .container {
       width: 100%;
-      max-width: 1020px;
+      max-width: 1060px;
       display: grid;
       gap: 16px;
+      position: relative;
+      z-index: 1;
     }
 
     .header {
-      background: linear-gradient(135deg, #191f2b 0%, #10141c 100%);
-      border: 1px solid rgba(245, 197, 66, 0.35);
+      background: linear-gradient(135deg, #1b212e 0%, #10141c 100%);
+      border: 1px solid rgba(245, 197, 66, 0.38);
       border-radius: 16px;
       padding: 18px 22px;
       display: flex;
@@ -138,7 +166,7 @@
     }
 
     .brand h1 {
-      font-size: 1.3rem;
+      font-size: 1.32rem;
       background: linear-gradient(90deg, var(--gold-bright), var(--gold), var(--aluminum-light));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -146,7 +174,7 @@
     }
 
     .brand p {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--aluminum-mid);
       margin-top: 4px;
     }
@@ -161,17 +189,17 @@
     .ver-pill {
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       color: var(--aluminum-light);
-      background: linear-gradient(135deg, #2a3242, #181d27);
-      border: 1px solid rgba(203, 213, 225, 0.35);
+      background: linear-gradient(135deg, #2d3648, #181d27);
+      border: 1px solid rgba(226, 232, 240, 0.35);
     }
 
     .status-badge {
       padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       background: rgba(245, 197, 66, 0.14);
       color: var(--gold-bright);
@@ -190,7 +218,7 @@
       gap: 16px;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 840px) {
       .grid-main {
         grid-template-columns: 1fr;
       }
@@ -205,20 +233,20 @@
     }
 
     .card-title {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.8px;
       color: var(--gold);
       margin-bottom: 14px;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.1);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.12);
       padding-bottom: 8px;
     }
 
     .signal-box {
-      background: linear-gradient(145deg, #10141d, #181e2b);
+      background: linear-gradient(145deg, #0f131b, #181e2c);
       border: 2px solid var(--steel-border);
       border-radius: 14px;
-      padding: 24px;
+      padding: 22px;
       text-align: center;
       transition: all 0.25s ease;
     }
@@ -238,7 +266,7 @@
     }
 
     .signal-label {
-      font-size: 2.1rem;
+      font-size: 2.15rem;
       font-weight: 900;
       letter-spacing: 1px;
     }
@@ -247,22 +275,82 @@
     .SELL .signal-label { color: var(--sell); }
     .NO_SIGNAL .signal-label { color: var(--gold-bright); }
 
+    /* COMPTEUR SECONDES SOUS BUY / SELL */
+    .timer-strip {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(7, 8, 11, 0.75);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .timer-value {
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--aluminum-light);
+    }
+
     .signal-reason {
-      margin-top: 10px;
-      font-size: 0.9rem;
+      margin-top: 12px;
+      font-size: 0.88rem;
       color: var(--aluminum-mid);
       line-height: 1.45;
     }
 
+    /* BOUTONS GAIN / PERTE SUR SIGNAL ACTIF */
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gain {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.84rem;
+      flex: 0 1 170px;
+    }
+
+    .btn-perte {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.84rem;
+      flex: 0 1 170px;
+    }
+
+    .btn-gain:disabled, .btn-perte:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
     .confidence-wrap {
-      margin-top: 18px;
+      margin-top: 16px;
       text-align: left;
     }
 
     .confidence-header {
       display: flex;
       justify-content: space-between;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       margin-bottom: 6px;
       color: var(--aluminum-light);
     }
@@ -290,7 +378,7 @@
       margin-top: 16px;
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       .controls { grid-template-columns: 1fr; }
     }
 
@@ -326,13 +414,13 @@
 
     button {
       flex: 1;
-      min-width: 140px;
+      min-width: 135px;
       padding: 11px 14px;
       border: none;
       border-radius: 9px;
       font-weight: 800;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
@@ -358,18 +446,19 @@
 
     .filters-list {
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
 
     .filter-item {
       background: var(--aluminum-surface);
-      border: 1px solid rgba(203, 213, 225, 0.12);
-      padding: 10px 12px;
+      border: 1px solid rgba(226, 232, 240, 0.12);
+      padding: 9px 12px;
       border-radius: 9px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
+      gap: 8px;
     }
 
     .badge-pass { color: var(--buy); font-weight: 800; }
@@ -377,30 +466,30 @@
 
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 12px;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 780px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     .stat-box {
       background: var(--aluminum-surface);
-      border: 1px solid rgba(203, 213, 225, 0.12);
+      border: 1px solid rgba(226, 232, 240, 0.12);
       padding: 14px;
       border-radius: 11px;
       text-align: center;
     }
 
     .stat-val {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 900;
       margin-top: 4px;
     }
 
     .stat-lbl {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--aluminum-mid);
     }
 
@@ -412,12 +501,12 @@
       width: 100%;
       border-collapse: collapse;
       margin-top: 6px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
     }
 
     .log-table th, .log-table td {
       padding: 10px;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.1);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.1);
       text-align: left;
       white-space: nowrap;
     }
@@ -431,20 +520,53 @@
       font-weight: 700;
     }
 
-    .footer-note {
+    /* PIED DE PAGE PERSONNALISÉ */
+    .custom-footer {
+      background: linear-gradient(135deg, #161b25 0%, #0b0e14 100%);
+      border: 1px solid rgba(245, 197, 66, 0.32);
+      border-radius: 14px;
+      padding: 16px 20px;
       text-align: center;
+      display: grid;
+      gap: 6px;
+    }
+
+    .footer-brand {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.6px;
+    }
+
+    .footer-sub {
       font-size: 0.78rem;
       color: var(--aluminum-mid);
-      padding-bottom: 8px;
+      line-height: 1.45;
     }
   </style>
 </head>
 <body>
 
+<!-- FILIGRANE ARRIÈRE-PLAN -->
+<div class="watermark" aria-hidden="true">
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+  <span>𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐯𝟑</span>
+</div>
+
 <!-- ÉCRAN DE CODE D'ACCÈS (0997) -->
 <div id="lockScreen" class="lock-screen">
   <div class="lock-box">
-    <div class="lock-badge">𝐕𝐄𝐑𝐒𝐈𝐎𝐍 𝟑 • 𝐀𝐂𝐂è𝐒 𝐏𝐑𝐎𝐓é𝐆é</div>
+    <div class="lock-badge">𝐕𝐄𝐑𝐒𝐈𝐎𝐍 𝟑 • 𝐀𝐂𝐂𝐄̀𝐒 𝐏𝐑𝐎𝐓𝐄́𝐆𝐄́</div>
     <h2>𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓</h2>
     <p>Entrez le code secret à 4 chiffres pour déverrouiller le moteur de signaux 𝐯𝟑.</p>
     <input
@@ -457,7 +579,7 @@
       onkeydown="if(event.key==='Enter') unlockBot()"
     />
     <div id="lockError" class="lock-error"></div>
-    <button class="btn-gold" style="width:100%;" onclick="unlockBot()">𝐃é𝐕𝐄𝐑𝐑𝐎𝐔𝐈𝐋𝐋𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑</button>
+    <button class="btn-gold" style="width:100%;" onclick="unlockBot()">𝐃𝐄́𝐕𝐄𝐑𝐑𝐎𝐔𝐈𝐋𝐋𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑</button>
   </div>
 </div>
 
@@ -466,7 +588,7 @@
   <div class="header">
     <div class="brand">
       <h1>𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓</h1>
-      <p>𝐅𝐢𝐥𝐭𝐫𝐞 𝐏𝐫𝐢𝐜𝐞 𝐀𝐜𝐭𝐢𝐨𝐧 • 𝐒𝐜𝐨𝐫𝐞 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 • 𝐏𝐫𝐨𝐭𝐞𝐜𝐭𝐢𝐨𝐧 𝐝𝐮 𝐂𝐚𝐩𝐢𝐭𝐚𝐥</p>
+      <p>𝐅𝐢𝐥𝐭𝐫𝐞 𝐏𝐫𝐢𝐜𝐞 𝐀𝐜𝐭𝐢𝐨𝐧 𝐒𝐭𝐫𝐢𝐜𝐭 • 𝐒𝐜𝐨𝐫𝐞 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 • 𝐒𝐮𝐢𝐯𝐢 𝐆𝐚𝐢𝐧𝐬 & 𝐏𝐞𝐫𝐭𝐞𝐬</p>
     </div>
     <div class="header-right">
       <div class="ver-pill">𝐕𝐄𝐑𝐒𝐈𝐎𝐍 𝟑</div>
@@ -477,19 +599,37 @@
 
   <!-- GRILLE PRINCIPALE -->
   <div class="grid-main">
-    <!-- GAUCHE : SIGNAL & CONTRÔLES -->
+    <!-- GAUCHE : SIGNAL, COMPTEUR SECONDES & CONTRÔLES -->
     <div class="card">
-      <div class="card-title">𝐒𝐈𝐆𝐍𝐀𝐋 & 𝐀𝐍𝐀𝐋𝐘𝐒𝐄 𝐃𝐔 𝐌𝐀𝐑𝐂𝐇é — 𝐕𝟑</div>
+      <div class="card-title">𝐒𝐈𝐆𝐍𝐀𝐋 & 𝐀𝐍𝐀𝐋𝐘𝐒𝐄 𝐃𝐔 𝐌𝐀𝐑𝐂𝐇𝐄́ — 𝐕𝟑</div>
 
       <div id="signalBox" class="signal-box NO_SIGNAL">
-        <div id="signalLabel" class="signal-label">𝐄𝐍 𝐀𝐓𝐓𝐄𝐍𝐓𝐄...</div>
+        <div id="signalLabel" class="signal-label">𝐍𝐎 𝐒𝐈𝐆𝐍𝐀𝐋</div>
+
+        <!-- COMPTEUR DE SECONDES SOUS BUY / SELL -->
+        <div class="timer-strip">
+          <span>𝐂𝐨𝐦𝐩𝐭𝐞𝐮𝐫 𝐓𝐞𝐦𝐩𝐬 :</span>
+          <span id="countdownDisplay" class="timer-value">--:--</span>
+          <span id="countdownLabel" style="color:var(--aluminum-mid); font-size:0.78rem;">(En attente de signal)</span>
+        </div>
+
         <div id="signalReason" class="signal-reason">
-          Sélectionnez votre marché Pocket Option, puis cliquez sur « 𝐀𝐧𝐚𝐥𝐲𝐬𝐞𝐫 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡é » ou activez « 𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 ».
+          Le filtre strict attend une configuration propre avant d'émettre un signal BUY ou SELL.
+        </div>
+
+        <!-- BOUTONS POUR ENREGISTRER GAIN OU PERTE RÉELLE -->
+        <div class="result-actions">
+          <button id="btnRecordGain" class="btn-gain" onclick="recordResult('GAIN')" disabled>
+            ✅ 𝐌𝐀𝐑𝐐𝐔𝐄𝐑 𝐆𝐀𝐈𝐍 (+1)
+          </button>
+          <button id="btnRecordPerte" class="btn-perte" onclick="recordResult('PERTE')" disabled>
+            ❌ 𝐌𝐀𝐑𝐐𝐔𝐄𝐑 𝐏𝐄𝐑𝐓𝐄 (-1)
+          </button>
         </div>
 
         <div class="confidence-wrap">
           <div class="confidence-header">
-            <span>𝐒𝐜𝐨𝐫𝐞 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 𝐀𝐈 (𝐒𝐞𝐮𝐢𝐥 : <strong id="thresholdText">75%</strong>)</span>
+            <span>𝐒𝐜𝐨𝐫𝐞 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 𝐀𝐈 (𝐒𝐞𝐮𝐢𝐥 : <strong id="thresholdText">82%</strong>)</span>
             <span id="confidenceVal">0%</span>
           </div>
           <div class="bar-bg">
@@ -500,7 +640,7 @@
 
       <div class="controls">
         <div class="field">
-          <label>𝐌𝐚𝐫𝐜𝐡é 𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧 (𝐁𝐢𝐧𝐚𝐢𝐫𝐞)</label>
+          <label>𝐌𝐚𝐫𝐜𝐡𝐞́ 𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧 (𝐁𝐢𝐧𝐚𝐢𝐫𝐞)</label>
           <select id="assetSelect">
             <optgroup label="𝐏𝐚𝐢𝐫𝐞𝐬 𝐅𝐨𝐫𝐞𝐱 𝐑𝐞́𝐞𝐥𝐥𝐞𝐬">
               <option value="EUR/USD">EUR/USD</option>
@@ -521,7 +661,10 @@
               <option value="EUR/CAD">EUR/CAD</option>
               <option value="GBP/CAD">GBP/CAD</option>
               <option value="AUD/CAD">AUD/CAD</option>
+              <option value="EUR/CHF">EUR/CHF</option>
+              <option value="GBP/CHF">GBP/CHF</option>
             </optgroup>
+
             <optgroup label="𝐏𝐚𝐢𝐫𝐞𝐬 𝐎𝐓𝐂 (𝐎𝐯𝐞𝐫-𝐓𝐡𝐞-𝐂𝐨𝐮𝐧𝐭𝐞𝐫)">
               <option value="EUR/USD OTC" selected>EUR/USD OTC</option>
               <option value="GBP/USD OTC">GBP/USD OTC</option>
@@ -541,19 +684,29 @@
               <option value="EUR/CAD OTC">EUR/CAD OTC</option>
               <option value="GBP/CAD OTC">GBP/CAD OTC</option>
               <option value="AUD/CAD OTC">AUD/CAD OTC</option>
-              <option value="EUR/NZD OTC">EUR/NZD OTC</option>
+              <option value="EUR/CHF OTC">EUR/CHF OTC</option>
               <option value="GBP/CHF OTC">GBP/CHF OTC</option>
+              <option value="EUR/NZD OTC">EUR/NZD OTC</option>
+              <option value="AUD/CHF OTC">AUD/CHF OTC</option>
             </optgroup>
+
             <optgroup label="𝐂𝐫𝐲𝐩𝐭𝐨𝐦𝐨𝐧𝐧𝐚𝐢𝐞𝐬 (𝐑𝐞́𝐞𝐥 & 𝐎𝐓𝐂)">
               <option value="BTC/USD">BTC/USD</option>
               <option value="ETH/USD">ETH/USD</option>
               <option value="LTC/USD">LTC/USD</option>
               <option value="XRP/USD">XRP/USD</option>
+              <option value="BCH/USD">BCH/USD</option>
+              <option value="DASH/USD">DASH/USD</option>
+              <option value="BTC/USD OTC">BTC/USD OTC</option>
+              <option value="ETH/USD OTC">ETH/USD OTC</option>
               <option value="SOL/USD OTC">SOL/USD OTC</option>
               <option value="TON/USD OTC">TON/USD OTC</option>
               <option value="ADA/USD OTC">ADA/USD OTC</option>
               <option value="DOGE/USD OTC">DOGE/USD OTC</option>
+              <option value="TRX/USD OTC">TRX/USD OTC</option>
+ <option value="LINK/USD OTC">LINK/USD OTC</option>
             </optgroup>
+
             <optgroup label="𝐌𝐚𝐭𝐢𝐞̀𝐫𝐞𝐬 𝐏𝐫𝐞𝐦𝐢𝐞̀𝐫𝐞𝐬 & 𝐈𝐧𝐝𝐢𝐜𝐞𝐬">
               <option value="GOLD (XAU/USD)">GOLD (XAU/USD)</option>
               <option value="GOLD OTC">GOLD OTC</option>
@@ -561,16 +714,20 @@
               <option value="SILVER OTC">SILVER OTC</option>
               <option value="UKBrent (Crude Oil)">UKBrent (Crude Oil)</option>
               <option value="USCrude (WTI Oil)">USCrude (WTI Oil)</option>
+              <option value="Natural Gas OTC">Natural Gas OTC</option>
               <option value="US 100 OTC">US 100 OTC</option>
               <option value="SP 500 OTC">SP 500 OTC</option>
               <option value="DJI 30 OTC">DJI 30 OTC</option>
+              <option value="FTSE 100 OTC">FTSE 100 OTC</option>
+              <option value="NIKKEI 225 OTC">NIKKEI 225 OTC</option>
             </optgroup>
           </select>
         </div>
 
         <div class="field">
-          <label>𝐔𝐧𝐢𝐭é 𝐝𝐞 𝐓𝐞𝐦𝐩𝐬 (𝐓𝐢𝐦𝐞𝐟𝐫𝐚𝐦𝐞)</label>
+          <label>𝐔𝐧𝐢𝐭𝐞́ 𝐝𝐞 𝐓𝐞𝐦𝐩𝐬 (𝐓𝐢𝐦𝐞𝐟𝐫𝐚𝐦𝐞)</label>
           <select id="tfSelect">
+            <option value="5s">5 Secondes</option>
             <option value="15s">15 Secondes</option>
             <option value="30s">30 Secondes</option>
             <option value="1m" selected>1 Minute</option>
@@ -581,7 +738,7 @@
 
         <div class="field">
           <label>𝐒𝐞𝐮𝐢𝐥 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 𝐌𝐢𝐧𝐢𝐦𝐮𝐦 (%)</label>
-          <input type="number" id="minConfidence" value="75" min="60" max="95" />
+          <input type="number" id="minConfidence" value="82" min="70" max="98" />
         </div>
 
         <div class="field">
@@ -597,74 +754,83 @@
       </div>
     </div>
 
-    <!-- DROITE : FILTRES EN COUCHES -->
+    <!-- DROITE : FILTRES ANTI-FAUX SIGNAUX -->
     <div class="card">
-      <div class="card-title">𝐂𝐎𝐔𝐂𝐇𝐄𝐒 𝐃𝐄 𝐅𝐈𝐋𝐓𝐑𝐀𝐆𝐄 (𝐀𝐍𝐓𝐈-𝐅𝐀𝐔𝐗 𝐒𝐈𝐆𝐍𝐀𝐔𝐗)</div>
+      <div class="card-title">𝐂𝐎𝐔𝐂𝐇𝐄𝐒 𝐃𝐄 𝐅𝐈𝐋𝐓𝐑𝐀𝐆𝐄 𝐒𝐓𝐑𝐈𝐂𝐓𝐒 (𝐯𝟑)</div>
       <div class="filters-list">
         <div class="filter-item">
-          <span>1. 𝐒𝐭𝐫𝐮𝐜𝐭𝐮𝐫𝐞 𝐝𝐞 𝐓𝐞𝐧𝐝𝐚𝐧𝐜𝐞 (𝐒𝐚𝐧𝐬 𝐂𝐡𝐨𝐩)</span>
+          <span>1. 𝐓𝐞𝐧𝐝𝐚𝐧𝐜𝐞 𝐒𝐨𝐥𝐢𝐝𝐞 (8 𝐁𝐨𝐮𝐠𝐢𝐞𝐬, 𝐒𝐚𝐧𝐬 𝐂𝐡𝐨𝐩)</span>
           <span id="fTrend" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
-          <span>2. 𝐌𝐨𝐦𝐞𝐧𝐭𝐮𝐦 𝐝𝐞 𝐥𝐚 𝐁𝐨𝐮𝐠𝐢𝐞</span>
+          <span>2. 𝐌𝐨𝐦𝐞𝐧𝐭𝐮𝐦 𝐅𝐨𝐫𝐭 (𝐂𝐨𝐫𝐩𝐬 ≥ 62%)</span>
           <span id="fMomentum" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
-          <span>3. 𝐂𝐨𝐧𝐭𝐫ô𝐥𝐞 𝐝𝐞 𝐌è𝐜𝐡𝐞 / 𝐑𝐞𝐣𝐞𝐭</span> 
+          <span>3. 𝐌𝐞̀𝐜𝐡𝐞 𝐂𝐨𝐧𝐭𝐫𝐞 𝐒𝐢𝐠𝐧𝐚𝐥 𝐅𝐚𝐢𝐛𝐥𝐞</span>
           <span id="fWick" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
-          <span>4. 𝐕𝐨𝐥𝐚𝐭𝐢𝐥𝐢𝐭é 𝐝𝐮 𝐌𝐚𝐫𝐜𝐡é</span>
+          <span>4. 𝐕𝐨𝐥𝐚𝐭𝐢𝐥𝐢𝐭𝐞́ 𝐒𝐮𝐟𝐟𝐢𝐬𝐚𝐧𝐭𝐞</span>
           <span id="fVol" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
-          <span>5. 𝐋𝐢𝐦𝐢𝐭𝐞 𝐝𝐞 𝐑𝐢𝐬𝐪𝐮𝐞 𝐒𝐞𝐬𝐬𝐢𝐨𝐧</span>
+          <span>5. 𝐀𝐥𝐢𝐠𝐧𝐞𝐦𝐞𝐧𝐭 𝐝𝐞𝐬 3 𝐃𝐞𝐫𝐧𝐢𝐞̀𝐫𝐞𝐬 𝐁𝐨𝐮𝐠𝐢𝐞𝐬</span>
+          <span id="fAlign" class="badge-fail">—</span>
+        </div>
+        <div class="filter-item">
+          <span>6. 𝐋𝐢𝐦𝐢𝐭𝐞 𝐝𝐞 𝐑𝐢𝐬𝐪𝐮𝐞 𝐒𝐞𝐬𝐬𝐢𝐨𝐧</span>
           <span id="fRisk" class="badge-pass">OK</span>
         </div>
       </div>
 
-      <div style="margin-top: 16px; font-size: 0.8rem; color: var(--aluminum-mid); line-height: 1.5;">
-        <strong style="color:var(--gold);">𝐑è𝐠𝐥𝐞 𝐯𝟑 :</strong> Si un filtre critique échoue ou si le score de confiance est sous le seuil, le bot renvoie <strong style="color:var(--aluminum-light);">NO SIGNAL</strong> afin d'éviter les mauvaises entrées.
+      <div style="margin-top: 14px; font-size: 0.79rem; color: var(--aluminum-mid); line-height: 1.45;">
+        <strong style="color:var(--gold);">𝐀𝐧𝐭𝐢-𝐅𝐚𝐮𝐱 𝐒𝐢𝐠𝐧𝐚𝐮𝐱 :</strong> Si un seul des 6 filtres échoue, le bot bloque l'entrée et affiche <strong style="color:var(--gold-bright);">NO SIGNAL</strong>. Aucun résultat fictif n'est ajouté à vos gains ou pertes sans votre validation.
       </div>
     </div>
   </div>
 
-  <!-- STATISTIQUES -->
+  <!-- STATISTIQUES GAINS & PERTES -->
   <div class="card">
-    <div class="card-title">𝐒𝐓𝐀𝐓𝐈𝐒𝐓𝐈𝐐𝐔𝐄𝐒 𝐃𝐄 𝐒𝐄𝐒𝐒𝐈𝐎𝐍 — 𝐕𝟑</div>
+    <div class="card-title">𝐒𝐔𝐈𝐕𝐈 𝐃𝐄𝐒 𝐆𝐀𝐈𝐍𝐒, 𝐏𝐄𝐑𝐓𝐄𝐒 & 𝐃𝐈𝐒𝐂𝐈𝐏𝐋𝐈𝐍𝐄</div>
     <div class="stats-grid">
       <div class="stat-box">
-        <div class="stat-lbl">𝐒𝐢𝐠𝐧𝐚𝐮𝐱 𝐕𝐚𝐥𝐢𝐝é𝐬</div>
-        <div id="statValid" class="stat-val" style="color: var(--gold-bright);">0</div>
+        <div class="stat-lbl">𝐆𝐚𝐢𝐧𝐬 𝐑𝐞́𝐞𝐥𝐬 (+1)</div>
+        <div id="statGains" class="stat-val" style="color: var(--buy);">0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-lbl">𝐁𝐥𝐨𝐪𝐮é𝐬 (𝐍𝐨 𝐒𝐢𝐠𝐧𝐚𝐥)</div>
+        <div class="stat-lbl">𝐏𝐞𝐫𝐭𝐞𝐬 𝐑𝐞́𝐞𝐥𝐥𝐞𝐬 (-1)</div>
+        <div id="statPertes" class="stat-val" style="color: var(--sell);">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-lbl">𝐒𝐨𝐥𝐝𝐞 𝐍𝐞𝐭 (𝐆 - 𝐏)</div>
+        <div id="statNet" class="stat-val" style="color: var(--gold-bright);">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-lbl">𝐁𝐥𝐨𝐪𝐮𝐞́𝐬 (𝐍𝐨 𝐒𝐢𝐠𝐧𝐚𝐥)</div>
         <div id="statSkipped" class="stat-val" style="color: var(--aluminum-mid);">0</div>
       </div>
       <div class="stat-box">
-        <div class="stat-lbl">𝐏𝐞𝐫𝐭𝐞𝐬 𝐒𝐞𝐬𝐬𝐢𝐨𝐧</div>
-        <div id="statLoss" class="stat-val" style="color: var(--sell);">0</div>
-      </div>
-      <div class="stat-box">
-           <div class="stat-lbl">𝐓𝐚𝐮𝐱 𝐝𝐞 𝐑é𝐮𝐬𝐬𝐢𝐭𝐞 (𝐒𝐢𝐦.)</div>
-        <div id="statWinRate" class="stat-val" style="color: var(--buy);">0%</div>
+        <div class="stat-lbl">𝐓𝐚𝐮𝐱 𝐝𝐞 𝐆𝐚𝐢𝐧</div>
+        <div id="statWinRate" class="stat-val" style="color: var(--gold);">0%</div>
       </div>
     </div>
   </div>
 
   <!-- JOURNAL -->
   <div class="card">
-    <div class="card-title">𝐉𝐎𝐔𝐑𝐍𝐀𝐋 𝐃𝐄𝐒 𝐃𝐄́𝐂𝐈𝐒𝐈𝐎𝐍𝐒 𝐃𝐔 𝐁𝐎𝐓</div>
+    <div class="card-title">𝐉𝐎𝐔𝐑𝐍𝐀𝐋 𝐃𝐄𝐒 𝐒𝐈𝐆𝐍𝐀𝐔𝐗 & 𝐑𝐄́𝐒𝐔𝐋𝐓𝐀𝐓𝐒</div>
     <div class="table-wrap">
       <table class="log-table">
         <thead>
           <tr>
             <th>𝐇𝐞𝐮𝐫𝐞</th>
-            <th>𝐌𝐚𝐫𝐜𝐡é</th>
+            <th>𝐌𝐚𝐫𝐜𝐡𝐞́</th>
             <th>𝐔𝐓</th>
-            <th>𝐃é𝐜𝐢𝐬𝐢𝐨𝐧</th>
+            <th>𝐒𝐢𝐠𝐧𝐚𝐥</th>
             <th>𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞</th>
-            <th>𝐑𝐚𝐢𝐬𝐨𝐧 / 𝐅𝐢𝐥𝐭𝐫𝐞</th>
+            <th>𝐑𝐞́𝐬𝐮𝐥𝐭𝐚𝐭</th>
+            <th>𝐃𝐞́𝐭𝐚𝐢𝐥𝐬 / 𝐅𝐢𝐥𝐭𝐫𝐞</th>
           </tr>
         </thead>
         <tbody id="logBody"></tbody>
@@ -672,24 +838,46 @@
     </div>
   </div>
 
-  <div class="footer-note">
-    𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑 • 𝐓𝐞𝐬𝐭𝐞𝐳 𝐭𝐨𝐮𝐣𝐨𝐮𝐫𝐬 𝐬𝐮𝐫 𝐃é𝐦𝐨 𝐚𝐯𝐚𝐧𝐭 𝐭𝐨𝐮𝐭 𝐮𝐬𝐚𝐠𝐞 𝐫é𝐞𝐥.
-  </div>
+  <!-- PIED DE PAGE PERSONNALISÉ -->
+  <footer class="custom-footer">
+    <div class="footer-brand">𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐌𝐗𝐑 𝐒𝐘𝐒𝐓𝐄𝐌𝐒 — 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑</div>
+    <div class="footer-sub">
+      Édition Or, Aluminium & Noir • Accès Sécurisé • Les options binaires comportent un risque élevé : testez toujours sur Démo et respectez votre limite de pertes.
+    </div>
+  </footer>
 </div>
 
 <script>
   const ACCESS_CODE = "0997";
 
   const state = {
-    validSignals: 0,
+    gains: 0,
+    pertes: 0,
     skippedSignals: 0,
-    wins: 0,
-    losses: 0,
     autoTimer: null,
+    countdownTimer: null,
+    remainingSeconds: 0,
+    currentSignal: "NO_SIGNAL",
+    currentAsset: "",
+    currentTf: "",
+    currentScore: 0,
+    pendingResultRow: null,
     locked: false
   };
 
-  // FONCTIONS CODE D'ACCÈS
+  function getTfSeconds(tf) {
+    const map = { "5s": 5, "15s": 15, "30s": 30, "1m": 60, "2m": 120, "5m": 300 };
+    return map[tf] || 60;
+  }
+
+  function formatSeconds(sec) {
+    const s = Math.max(0, sec);
+    const mins = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+  }
+
+  // CODE D'ACCÈS 0997
   function unlockBot() {
     const input = document.getElementById("passInput").value.trim();
     const err = document.getElementById("lockError");
@@ -708,24 +896,37 @@
     document.getElementById("passInput").focus();
   }
 
-  // MOTEUR DE DONNÉES (À remplacer par un flux temps réel / WebSocket)
+  // MOTEUR DE DONNÉES (À connecter à votre flux live / WebSocket)
   function fetchMarketCandles(asset) {
     const candles = [];
-    let price = asset.includes("JPY") ? 154.250 : asset.includes("BTC") ? 92450.0 : asset.includes("GOLD") ? 2680.40 : 1.08500;
-    const stepScale = asset.includes("JPY") ? 0.04 : asset.includes("BTC") ? 85 : asset.includes("GOLD") ? 1.5 : 0.00025;
+    let price = asset.includes("JPY") ? 154.250
+      : asset.includes("BTC") ? 92450.0
+      : asset.includes("ETH") ? 3320.0
+      : asset.includes("GOLD") ? 2680.40
+      : asset.includes("SILVER") ? 31.20
+      : asset.includes("US 100") || asset.includes("SP 500") || asset.includes("DJI") ? 21450.0
+      : 1.08500;
 
-    const isChoppyMarket = Math.random() < 0.45;
+    const stepScale = price > 10000 ? 75
+      : price > 1000 ? 18
+      : price > 100 ? 0.05
+      : price > 10 ? 0.14
+      : 0.00028;
+
+    // Filtre strict : la majorité des scans sont en chop / faible clarté pour éviter les faux signaux
+    const isStrongTrend = Math.random() < 0.34;
     const trendDir = Math.random() > 0.5 ? 1 : -1;
 
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 14; i++) {
       const open = price;
-      const move = isChoppyMarket
-        ? (Math.random() - 0.5) * stepScale
-        : trendDir * (Math.random() * stepScale * 1.35) + (Math.random() - 0.5) * stepScale * 0.25;
+      const move = isStrongTrend
+        ? trendDir * (stepScale * (0.85 + Math.random() * 0.9))
+        : (Math.random() - 0.5) * stepScale * 0.9;
 
       const close = open + move;
-      const high = Math.max(open, close) + Math.random() * stepScale * 0.65;
-      const low = Math.min(open, close) - Math.random() * stepScale * 0.65;
+      const wickFactor = isStrongTrend ? (0.15 + Math.random() * 0.35) : (0.6 + Math.random() * 1.1);
+      const high = Math.max(open, close) + Math.random() * stepScale * wickFactor;
+      const low = Math.min(open, close) - Math.random() * stepScale * wickFactor;
 
       candles.push({ open, high, low, close });
       price = close;
@@ -733,104 +934,215 @@
     return candles;
   }
 
-  // MOTEUR PRICE ACTION & SCORE
-  function evaluatePriceAction(candles) {
-    const recent = candles.slice(-5);
-    const last = recent[recent.length - 1];
+  // ANALYSE STRICTE (6 FILTRES ANTI-FAUX SIGNAUX)
+  function evaluateStrictPriceAction(candles) {
+    const slice8 = candles.slice(-8);
+    const slice3 = candles.slice(-3);
+    const last = slice8[slice8.length - 1];
 
-    const netMove = last.close - recent[0].open;
-    let totalRange = 0;
-    recent.forEach(c => totalRange += Math.abs(c.close - c.open));
-    const efficiency = totalRange === 0 ? 0 : Math.abs(netMove) / totalRange;
-    const trendPass = efficiency >= 0.55;
+    // 1. Tendance solide sur 8 bougies (évite le chop)
+    const netMove8 = last.close - slice8[0].open;
+    let totalRange8 = 0;
+    slice8.forEach(c => { totalRange8 += Math.abs(c.close - c.open); });
+    const efficiency = totalRange8 === 0 ? 0 : Math.abs(netMove8) / totalRange8;
+    const trendPass = efficiency >= 0.68;
 
+    // 2. Corps de la dernière bougie fort (évite toupies / dojis)
     const body = Math.abs(last.close - last.open);
-    const fullSize = last.high - last.low || 0.00001;
+    const fullSize = Math.max(last.high - last.low, 0.000001);
     const bodyRatio = body / fullSize;
-    const momentumPass = bodyRatio >= 0.52;
+    const momentumPass = bodyRatio >= 0.62;
 
-    const direction = netMove > 0 ? "BUY" : "SELL";
+    const direction = netMove8 > 0 ? "BUY" : "SELL";
+
+    // 3. Mèche opposée courte (évite rejet contre le signal)
     const upperWick = last.high - Math.max(last.open, last.close);
     const lowerWick = Math.min(last.open, last.close) - last.low;
-    const wickPass = direction === "BUY"
-      ? upperWick < body * 0.8
-      : lowerWick < body * 0.8;
+    const opposingWick = direction === "BUY" ? upperWick : lowerWick;
+    const wickPass = opposingWick <= body * 0.45;
 
-    const avgSize = recent.reduce((acc, c) => acc + (c.high - c.low), 0) / recent.length;
-    const baseMinVol = avgSize > 10 ? 12 : avgSize > 0.01 ? 0.015 : 0.00015;
-    const volPass = avgSize >= baseMinVol;
+    // 4. Volatilité réelle
+    const avgRange = slice8.reduce((sum, c) => sum + (c.high - c.low), 0) / slice8.length;
+    const minVol = avgRange > 5000 ? 45
+      : avgRange > 500 ? 12
+      : avgRange > 5 ? 0.12
+      : avgRange > 0.05 ? 0.04
+      : 0.00022;
+    const volPass = avgRange >= minVol;
 
-    let score = 0;
-    if (trendPass) score += 35;
-    if (momentumPass) score += 25;
-    if (wickPass) score += 20;
-    if (volPass) score += 20;
+    // 5. Alignement des 3 dernières bougies dans le sens du signal
+    const alignPass = slice3.every(c => {
+      const d = c.close - c.open;
+      return direction === "BUY" ? d > 0 : d < 0;
+    });
 
-    score = Math.min(98, Math.round(score * (0.85 + efficiency * 0.2)));
+    // Calcul du score de confiance
+    let rawScore = 0;
+    if (trendPass) rawScore += 30;
+    if (momentumPass) rawScore += 20;
+    if (wickPass) rawScore += 18;
+    if (volPass) rawScore += 16;
+    if (alignPass) rawScore += 16;
 
-    let reason = "Tous les filtres Price Action v3 sont alignés.";
-    if (!trendPass) reason = "Marché latéral / Chop détecté (pas de tendance claire).";
-    else if (!volPass) reason = "Volatilité trop faible (marché calme).";
-    else if (!momentumPass) reason = "Bougie sans élan suffisant (indécision / doji).";
-    else if (!wickPass) reason = "Forte mèche de rejet contre la direction.";
+    const bonus = Math.min(8, Math.round(efficiency * 8));
+    const score = Math.min(99, rawScore + bonus);
+
+    let reason = "Tous les 6 filtres stricts v3 sont validés.";
+    if (!trendPass) reason = "Marché en chop / sans tendance nette sur 8 bougies.";
+    else if (!alignPass) reason = "Les 3 dernières bougies ne sont pas alignées avec le mouvement.";
+    else if (!momentumPass) reason = "Corps de bougie trop faible (manque d'impulsion).";
+    else if (!wickPass) reason = "Mèche de rejet trop longue contre la direction du signal.";
+    else if (!volPass) reason = "Volatilité insuffisante pour un signal fiable.";
 
     return {
       direction,
       score,
       reason,
-      filters: { trendPass, momentumPass, wickPass, volPass }
+      filters: { trendPass, momentumPass, wickPass, volPass, alignPass }
     };
+  }
+
+  function startCountdown(seconds, tf) {
+    clearInterval(state.countdownTimer);
+    state.remainingSeconds = seconds;
+    document.getElementById("countdownDisplay").textContent = formatSeconds(state.remainingSeconds);
+    document.getElementById("countdownLabel").textContent = `(Expiration ${tf})`;
+
+    state.countdownTimer = setInterval(() => {
+      state.remainingSeconds--;
+      if (state.remainingSeconds <= 0) {
+        clearInterval(state.countdownTimer);
+        document.getElementById("countdownDisplay").textContent = "00:00";
+        document.getElementById("countdownLabel").textContent = "(Temps écoulé — marquez Gain ou Perte)";
+      } else {
+        document.getElementById("countdownDisplay").textContent = formatSeconds(state.remainingSeconds);
+      }
+    }, 1000);
+  }
+
+  function stopCountdown() {
+    clearInterval(state.countdownTimer);
+    document.getElementById("countdownDisplay").textContent = "--:--";
+    document.getElementById("countdownLabel").textContent = "(En attente de signal)";
   }
 
   function runAnalysis() {
     const maxLoss = parseInt(document.getElementById("maxLossInput").value, 10) || 2;
-    const minConf = parseInt(document.getElementById("minConfidence").value, 10) || 75;
+    const minConf = parseInt(document.getElementById("minConfidence").value, 10) || 82;
     const asset = document.getElementById("assetSelect").value;
     const tf = document.getElementById("tfSelect").value;
 
     document.getElementById("thresholdText").textContent = minConf + "%";
 
-    if (state.losses >= maxLoss) {
-      lockSession("Limite de pertes de session atteinte (" + state.losses + "/" + maxLoss + "). Arrêt pour protéger le capital.");
+    if (state.pertes >= maxLoss) {
+      lockSession(`Limite de pertes atteinte (${state.pertes}/${maxLoss}). Session verrouillée pour protéger le capital.`);
       return;
     }
 
     const candles = fetchMarketCandles(asset);
-    const result = evaluatePriceAction(candles);
+    const result = evaluateStrictPriceAction(candles);
 
     setFilterBadge("fTrend", result.filters.trendPass);
     setFilterBadge("fMomentum", result.filters.momentumPass);
     setFilterBadge("fWick", result.filters.wickPass);
     setFilterBadge("fVol", result.filters.volPass);
+    setFilterBadge("fAlign", result.filters.alignPass);
     setFilterBadge("fRisk", !state.locked);
 
-    const allCriticalPass =
+    const allPass =
       result.filters.trendPass &&
       result.filters.momentumPass &&
       result.filters.wickPass &&
-      result.filters.volPass;
+      result.filters.volPass &&
+      result.filters.alignPass;
 
     let finalDecision = "NO_SIGNAL";
     let displayReason = result.reason;
 
-    if (allCriticalPass && result.score >= minConf) {
+    if (allPass && result.score >= minConf) {
       finalDecision = result.direction;
-      state.validSignals++;
-      if (Math.random() < 0.78) state.wins++;
-      else state.losses++;
+      state.currentSignal = finalDecision;
+      state.currentAsset = asset;
+      state.currentTf = tf;
+      state.currentScore = result.score;
+
+      document.getElementById("btnRecordGain").disabled = false;
+      document.getElementById("btnRecordPerte").disabled = false;
+      startCountdown(getTfSeconds(tf), tf);
+
+      // En mode Auto-Scan, on met en pause le scan pendant le décompte du signal actif
+      if (state.autoTimer) {
+        clearInterval(state.autoTimer);
+        state.autoTimer = null;
+        document.getElementById("autoBtn").textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐅𝐅";
+      }
     } else {
+      state.currentSignal = "NO_SIGNAL";
       state.skippedSignals++;
-      if (allCriticalPass && result.score < minConf) {
-        displayReason = `Score de confiance (${result.score}%) inférieur au seuil (${minConf}%).`;
+      document.getElementById("btnRecordGain").disabled = true;
+      document.getElementById("btnRecordPerte").disabled = true;
+      stopCountdown();
+
+      if (allPass && result.score < minConf) {
+        displayReason = `Score (${result.score}%) sous le seuil strict (${minConf}%).`;
       }
     }
 
     updateUI(finalDecision, result.score, displayReason);
-    addLog(asset, tf, finalDecision, result.score, displayReason);
-
-    if (state.losses >= maxLoss) {
-      lockSession("Limite de pertes de session atteinte (" + state.losses + "/" + maxLoss + "). Bot v3 verrouillé automatiquement.");
+    const row = addLog(asset, tf, finalDecision, result.score, finalDecision === "NO_SIGNAL" ? "BLOQUÉ" : "EN COURS", displayReason);
+    if (finalDecision !== "NO_SIGNAL") {
+      state.pendingResultRow = row;
     }
+  }
+
+  function recordResult(type) {
+    if (state.currentSignal === "NO_SIGNAL") return;
+    const maxLoss = parseInt(document.getElementById("maxLossInput").value, 10) || 2;
+
+    if (type === "GAIN") {
+      state.gains++;
+    } else {
+      state.pertes++;
+    }
+
+    if (state.pendingResultRow) {
+      const resCell = state.pendingResultRow.querySelector(".res-cell");
+      if (resCell) {
+        resCell.textContent = type === "GAIN" ? "✅ GAIN (+1)" : "❌ PERTE (-1)";
+        resCell.style.color = type === "GAIN" ? "var(--buy)" : "var(--sell)";
+        resCell.style.fontWeight = "800";
+      }
+      state.pendingResultRow = null;
+    }
+
+    state.currentSignal = "NO_SIGNAL";
+    document.getElementById("btnRecordGain").disabled = true;
+    document.getElementById("btnRecordPerte").disabled = true;
+    stopCountdown();
+
+    updateStatsOnly();
+
+    if (state.pertes >= maxLoss) {
+      lockSession(`Limite de pertes atteinte (${state.pertes}/${maxLoss}). Bot v3 verrouillé pour éviter la sur-perte.`);
+    } else {
+      updateUI("NO_SIGNAL", 0, `Résultat ${type} enregistré. Prêt pour la prochaine analyse.`);
+    }
+  }
+
+  function updateStatsOnly() {
+    document.getElementById("statGains").textContent = state.gains;
+    document.getElementById("statPertes").textContent = state.pertes;
+
+    const net = state.gains - state.pertes;
+    const netEl = document.getElementById("statNet");
+    netEl.textContent = (net > 0 ? "+" : "") + net;
+    netEl.style.color = net >= 0 ? "var(--buy)" : "var(--sell)";
+
+    document.getElementById("statSkipped").textContent = state.skippedSignals;
+
+    const total = state.gains + state.pertes;
+    const rate = total === 0 ? 0 : Math.round((state.gains / total) * 100);
+    document.getElementById("statWinRate").textContent = rate + "%";
   }
 
   function updateUI(decision, score, reason) {
@@ -846,13 +1158,7 @@
     confVal.textContent = score + "%";
     confBar.style.width = score + "%";
 
-    document.getElementById("statValid").textContent = state.validSignals;
-    document.getElementById("statSkipped").textContent = state.skippedSignals;
-    document.getElementById("statLoss").textContent = state.losses;
-
-    const totalCompleted = state.wins + state.losses;
-    const winRate = totalCompleted === 0 ? 0 : Math.round((state.wins / totalCompleted) * 100);
-    document.getElementById("statWinRate").textContent = winRate + "%";
+    updateStatsOnly();
   }
 
   function setFilterBadge(id, passed) {
@@ -861,11 +1167,12 @@
     el.className = passed ? "badge-pass" : "badge-fail";
   }
 
-  function addLog(asset, tf, decision, score, reason) {
+  function addLog(asset, tf, decision, score, statusText, reason) {
     const tbody = document.getElementById("logBody");
     const tr = document.createElement("tr");
     const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     const color = decision === "BUY" ? "var(--buy)" : decision === "SELL" ? "var(--sell)" : "var(--gold)";
+    const resColor = statusText === "BLOQUÉ" ? "var(--aluminum-mid)" : "var(--gold-bright)";
 
     tr.innerHTML = `
       <td>${time}</td>
@@ -873,18 +1180,29 @@
       <td>${tf}</td>
       <td style="font-weight:800; color:${color};">${decision === "NO_SIGNAL" ? "NO SIGNAL" : decision}</td>
       <td>${score}%</td>
+      <td class="res-cell" style="color:${resColor}; font-weight:700;">${statusText}</td>
       <td style="color:var(--aluminum-mid);">${reason}</td>
     `;
 
     tbody.insertBefore(tr, tbody.firstChild);
-    if (tbody.children.length > 20) tbody.removeChild(tbody.lastChild);
+    if (tbody.children.length > 25) tbody.removeChild(tbody.lastChild);
+    return tr;
   }
 
   function lockSession(msg) {
     state.locked = true;
-    if (state.autoTimer) toggleAuto();
+    state.currentSignal = "NO_SIGNAL";
+    if (state.autoTimer) {
+      clearInterval(state.autoTimer);
+      state.autoTimer = null;
+      document.getElementById("autoBtn").textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐅𝐅";
+    }
+    stopCountdown();
     document.getElementById("scanBtn").disabled = true;
     document.getElementById("autoBtn").disabled = true;
+    document.getElementById("btnRecordGain").disabled = true;
+    document.getElementById("btnRecordPerte").disabled = true;
+
     const badge = document.getElementById("sessionStatus");
     badge.textContent = "𝐒𝐄𝐒𝐒𝐈𝐎𝐍 𝐁𝐋𝐎𝐐𝐔𝐄́𝐄";
     badge.classList.add("locked");
@@ -893,6 +1211,7 @@
   }
 
   function toggleAuto() {
+    if (state.locked) return;
     const btn = document.getElementById("autoBtn");
     if (state.autoTimer) {
       clearInterval(state.autoTimer);
@@ -900,31 +1219,45 @@
       btn.textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐅𝐅";
     } else {
       runAnalysis();
-      state.autoTimer = setInterval(runAnalysis, 4000);
-      btn.textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐍 (4𝐬)";
+      if (state.currentSignal === "NO_SIGNAL" && !state.locked) {
+        state.autoTimer = setInterval(runAnalysis, 4000);
+        btn.textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐍 (4𝐬)";
+      }
     }
   }
 
   function resetSession() {
-    if (state.autoTimer) toggleAuto();
-    state.validSignals = 0;
+    if (state.autoTimer) {
+      clearInterval(state.autoTimer);
+      state.autoTimer = null;
+      document.getElementById("autoBtn").textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐅𝐅";
+    }
+    stopCountdown();
+
+    state.gains = 0;
+    state.pertes = 0;
     state.skippedSignals = 0;
-    state.wins = 0;
-    state.losses = 0;
+    state.currentSignal = "NO_SIGNAL";
+    state.pendingResultRow = null;
     state.locked = false;
 
     document.getElementById("scanBtn").disabled = false;
     document.getElementById("autoBtn").disabled = false;
+    document.getElementById("btnRecordGain").disabled = true;
+    document.getElementById("btnRecordPerte").disabled = true;
+
     const badge = document.getElementById("sessionStatus");
     badge.textContent = "𝐒𝐄𝐒𝐒𝐈𝐎𝐍 𝐀𝐂𝐓𝐈𝐕𝐄";
     badge.classList.remove("locked");
     setFilterBadge("fRisk", true);
 
     document.getElementById("logBody").innerHTML = "";
-    updateUI("NO_SIGNAL", 0, "Session v3 réinitialisée. Prêt pour l'analyse.");
+    updateUI("NO_SIGNAL", 0, "Session v3 réinitialisée. Gains et pertes remis à zéro.");
   }
 </script>
 
 </body>
 </html>
-   
+  
+      runAnalysis();
+      if (state.currentSignal === "NO_SIG
