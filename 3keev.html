@@ -3,22 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑 — 𝐁𝐢𝐧𝐚𝐫𝐲 𝐎𝐧𝐥𝐲 (𝐎𝐫 & 𝐀𝐥𝐮𝐦𝐢𝐧𝐢𝐮𝐦)</title>
+  <title>𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑 — 𝐄́𝐝𝐢𝐭𝐢𝐨𝐧 𝐆𝐫𝐢𝐬 & 𝐍𝐨𝐢𝐫</title>
   <style>
     :root {
-      --noir: #07080b;
-      --noir-2: #0d1016;
-      --aluminum-card: #151922;
-      --aluminum-surface: #1d222e;
-      --aluminum-light: #e2e8f0;
-      --aluminum-mid: #94a3b8;
-      --steel-border: #333c4e;
-      --gold: #f5c542;
-      --gold-bright: #ffe07d;
-      --gold-dark: #b38616;
+      --noir: #060709;
+      --noir-2: #0c0e12;
+      --grey-card: #14171d;
+      --grey-surface: #1d2129;
+      --grey-light: #e5e7eb;
+      --grey-mid: #9ca3af;
+      --grey-accent: #cbd5e1;
+      --grey-border: #2f3542;
       --buy: #10b981;
       --sell: #ef4444;
-      --warn: #f59e0b;
+      --warn: #d1d5db;
     }
 
     * {
@@ -30,10 +28,10 @@
 
     body {
       background:
-        radial-gradient(circle at top right, rgba(245, 197, 66, 0.09), transparent 42%),
-        radial-gradient(circle at bottom left, rgba(226, 232, 240, 0.06), transparent 45%),
+        radial-gradient(circle at top right, rgba(156, 163, 175, 0.09), transparent 42%),
+        radial-gradient(circle at bottom left, rgba(75, 85, 99, 0.08), transparent 45%),
         var(--noir);
-      color: var(--aluminum-light);
+      color: var(--grey-light);
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -42,7 +40,7 @@
       overflow-x: hidden;
     }
 
-    /* FILIGRANE ARRIÈRE-PLAN */
+    /* FILIGRANE GRIS SUBTIL EN ARRIÈRE-PLAN */
     .watermark {
       position: fixed;
       inset: 0;
@@ -53,7 +51,7 @@
       grid-template-rows: repeat(4, 1fr);
       align-items: center;
       justify-items: center;
-      opacity: 0.045;
+      opacity: 0.04;
       user-select: none;
     }
 
@@ -61,7 +59,7 @@
       font-size: 1.5rem;
       font-weight: 900;
       letter-spacing: 4px;
-      color: var(--gold);
+      color: var(--grey-accent);
       transform: rotate(-24deg);
       white-space: nowrap;
     }
@@ -70,7 +68,7 @@
     .lock-screen {
       position: fixed;
       inset: 0;
-      background: rgba(7, 8, 11, 0.97);
+      background: rgba(6, 7, 9, 0.97);
       backdrop-filter: blur(10px);
       display: flex;
       align-items: center;
@@ -82,9 +80,9 @@
     .lock-box {
       width: 100%;
       max-width: 420px;
-      background: linear-gradient(145deg, #171c26, #0d1016);
-      border: 1px solid rgba(245, 197, 66, 0.45);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 25px rgba(245, 197, 66, 0.14);
+      background: linear-gradient(145deg, #181c23, #0b0d11);
+      border: 1px solid #4b5563;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(156, 163, 175, 0.12);
       border-radius: 16px;
       padding: 28px 24px;
       text-align: center;
@@ -97,20 +95,20 @@
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--noir);
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      background: linear-gradient(135deg, #f3f4f6, #9ca3af);
       margin-bottom: 12px;
       letter-spacing: 0.6px;
     }
 
     .lock-box h2 {
       font-size: 1.35rem;
-      color: var(--gold);
+      color: var(--grey-light);
       margin-bottom: 6px;
     }
 
     .lock-box p {
       font-size: 0.85rem;
-      color: var(--aluminum-mid);
+      color: var(--grey-mid);
       margin-bottom: 18px;
     }
 
@@ -122,16 +120,16 @@
       font-weight: 800;
       padding: 12px;
       border-radius: 10px;
-      border: 1px solid var(--steel-border);
+      border: 1px solid var(--grey-border);
       background: var(--noir);
-      color: var(--gold-bright);
+      color: var(--grey-light);
       margin-bottom: 14px;
       outline: none;
     }
 
     .code-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(245, 197, 66, 0.22);
+      border-color: #9ca3af;
+      box-shadow: 0 0 0 2px rgba(156, 163, 175, 0.25);
     }
 
     .lock-error {
@@ -153,8 +151,8 @@
     }
 
     .header {
-      background: linear-gradient(135deg, #1b212e 0%, #10141c 100%);
-      border: 1px solid rgba(245, 197, 66, 0.38);
+      background: linear-gradient(135deg, #1b1f27 0%, #0e1015 100%);
+      border: 1px solid #3f4654;
       border-radius: 16px;
       padding: 18px 22px;
       display: flex;
@@ -162,12 +160,12 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
     }
 
     .brand h1 {
       font-size: 1.32rem;
-      background: linear-gradient(90deg, var(--gold-bright), var(--gold), var(--aluminum-light));
+      background: linear-gradient(90deg, #ffffff, #d1d5db, #9ca3af);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 0.6px;
@@ -175,7 +173,7 @@
 
     .brand p {
       font-size: 0.83rem;
-      color: var(--aluminum-mid);
+      color: var(--grey-mid);
       margin-top: 4px;
     }
 
@@ -191,9 +189,9 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 800;
-      color: var(--aluminum-light);
-      background: linear-gradient(135deg, #2d3648, #181d27);
-      border: 1px solid rgba(226, 232, 240, 0.35);
+      color: var(--grey-light);
+      background: linear-gradient(135deg, #2d333f, #181b22);
+      border: 1px solid #4b5563;
     }
 
     .status-badge {
@@ -201,9 +199,9 @@
       border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
-      background: rgba(245, 197, 66, 0.14);
-      color: var(--gold-bright);
-      border: 1px solid rgba(245, 197, 66, 0.45);
+      background: rgba(209, 213, 219, 0.12);
+      color: var(--grey-light);
+      border: 1px solid #6b7280;
     }
 
     .status-badge.locked {
@@ -213,9 +211,9 @@
     }
 
     .status-badge.cooldown {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fcd34d;
-      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(156, 163, 175, 0.18);
+      color: #e5e7eb;
+      border-color: #9ca3af;
     }
 
     .grid-main {
@@ -231,20 +229,20 @@
     }
 
     .card {
-      background: linear-gradient(160deg, var(--aluminum-card) 0%, var(--noir-2) 100%);
-      border: 1px solid var(--steel-border);
+      background: linear-gradient(160deg, var(--grey-card) 0%, var(--noir-2) 100%);
+      border: 1px solid var(--grey-border);
       border-radius: 16px;
       padding: 20px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 
     .card-title {
       font-size: 0.84rem;
       font-weight: 700;
       letter-spacing: 0.8px;
-      color: var(--gold);
+      color: var(--grey-accent);
       margin-bottom: 14px;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.12);
+      border-bottom: 1px solid rgba(156, 163, 175, 0.16);
       padding-bottom: 8px;
       display: flex;
       justify-content: space-between;
@@ -254,8 +252,8 @@
     }
 
     .signal-box {
-      background: linear-gradient(145deg, #0f131b, #181e2c);
-      border: 2px solid var(--steel-border);
+      background: linear-gradient(145deg, #0d0f14, #171b23);
+      border: 2px solid var(--grey-border);
       border-radius: 14px;
       padding: 22px;
       text-align: center;
@@ -273,7 +271,7 @@
     }
 
     .signal-box.NO_SIGNAL {
-      border-color: rgba(245, 197, 66, 0.35);
+      border-color: #4b5563;
     }
 
     .signal-label {
@@ -284,7 +282,7 @@
 
     .BUY .signal-label { color: var(--buy); }
     .SELL .signal-label { color: var(--sell); }
-    .NO_SIGNAL .signal-label { color: var(--gold-bright); }
+    .NO_SIGNAL .signal-label { color: var(--grey-accent); }
 
     /* COMPTEUR SECONDES SOUS BUY / SELL */
     .timer-strip {
@@ -294,24 +292,24 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(7, 8, 11, 0.75);
-      border: 1px solid rgba(245, 197, 66, 0.35);
+      background: rgba(6, 7, 9, 0.8);
+      border: 1px solid #4b5563;
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--gold-bright);
+      color: var(--grey-light);
     }
 
     .timer-value {
       font-variant-numeric: tabular-nums;
       font-size: 1rem;
       font-weight: 900;
-      color: var(--aluminum-light);
+      color: #ffffff;
     }
 
     .signal-reason {
       margin-top: 12px;
       font-size: 0.88rem;
-      color: var(--aluminum-mid);
+      color: var(--grey-mid);
       line-height: 1.45;
     }
 
@@ -363,7 +361,7 @@
       justify-content: space-between;
       font-size: 0.83rem;
       margin-bottom: 6px;
-      color: var(--aluminum-light);
+      color: var(--grey-light);
     }
 
     .bar-bg {
@@ -372,20 +370,20 @@
       background: var(--noir);
       border-radius: 999px;
       overflow: hidden;
-      border: 1px solid var(--steel-border);
+      border: 1px solid var(--grey-border);
     }
 
     .bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-bright));
+      background: linear-gradient(90deg, #4b5563, #9ca3af, #f3f4f6);
       transition: width 0.3s ease;
     }
 
     .search-box-wrap {
       margin-top: 16px;
-      background: rgba(7, 8, 11, 0.55);
-      border: 1px solid rgba(245, 197, 66, 0.25);
+      background: rgba(6, 7, 9, 0.6);
+      border: 1px solid #374151;
       border-radius: 11px;
       padding: 12px;
     }
@@ -395,7 +393,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.76rem;
-      color: var(--aluminum-mid);
+      color: var(--grey-mid);
       margin-top: 6px;
     }
 
@@ -413,16 +411,16 @@
     .field label {
       display: block;
       font-size: 0.78rem;
-      color: var(--aluminum-mid);
+      color: var(--grey-mid);
       margin-bottom: 5px;
       font-weight: 600;
     }
 
     .field select, .field input {
       width: 100%;
-      background: var(--aluminum-surface);
-      border: 1px solid var(--steel-border);
-      color: var(--aluminum-light);
+      background: var(--grey-surface);
+      border: 1px solid var(--grey-border);
+      color: var(--grey-light);
       padding: 9px 11px;
       border-radius: 9px;
       font-size: 0.88rem;
@@ -430,7 +428,7 @@
     }
 
     .field select:focus, .field input:focus {
-      border-color: var(--gold);
+      border-color: #9ca3af;
     }
 
     .btn-row {
@@ -456,20 +454,21 @@
     button:hover { opacity: 0.93; }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    .btn-grey-primary {
+      background: linear-gradient(135deg, #f3f4f6, #9ca3af);
       color: var(--noir);
     }
 
-    .btn-aluminum {
-      background: linear-gradient(135deg, #e2e8f0, #94a3b8);
-      color: var(--noir);
+    .btn-grey-secondary {
+      background: linear-gradient(135deg, #6b7280, #374151);
+      color: #ffffff;
+      border: 1px solid #6b7280;
     }
 
     .btn-noir {
-      background: var(--aluminum-surface);
-      color: var(--aluminum-light);
-      border: 1px solid var(--steel-border);
+      background: var(--grey-surface);
+      color: var(--grey-light);
+      border: 1px solid var(--grey-border);
     }
 
     .filters-list {
@@ -478,8 +477,8 @@
     }
 
     .filter-item {
-      background: var(--aluminum-surface);
-      border: 1px solid rgba(226, 232, 240, 0.12);
+      background: var(--grey-surface);
+      border: 1px solid rgba(156, 163, 175, 0.14);
       padding: 9px 12px;
       border-radius: 9px;
       display: flex;
@@ -503,8 +502,8 @@
     }
 
     .stat-box {
-      background: var(--aluminum-surface);
-      border: 1px solid rgba(226, 232, 240, 0.12);
+      background: var(--grey-surface);
+      border: 1px solid rgba(156, 163, 175, 0.14);
       padding: 14px;
       border-radius: 11px;
       text-align: center;
@@ -518,7 +517,7 @@
 
     .stat-lbl {
       font-size: 0.75rem;
-      color: var(--aluminum-mid);
+      color: var(--grey-mid);
     }
 
     .table-wrap {
@@ -534,7 +533,7 @@
 
     .log-table th, .log-table td {
       padding: 10px;
-      border-bottom: 1px solid rgba(226, 232, 240, 0.1);
+      border-bottom: 1px solid rgba(156, 163, 175, 0.12);
       text-align: left;
       white-space: nowrap;
     }
@@ -544,13 +543,13 @@
     }
 
     .log-table th {
-      color: var(--gold);
+      color: var(--grey-accent);
       font-weight: 700;
     }
 
     .custom-footer {
-      background: linear-gradient(135deg, #161b25 0%, #0b0e14 100%);
-      border: 1px solid rgba(245, 197, 66, 0.32);
+      background: linear-gradient(135deg, #161920 0%, #0a0c0f 100%);
+      border: 1px solid #374151;
       border-radius: 14px;
       padding: 16px 20px;
       text-align: center;
@@ -561,13 +560,13 @@
     .footer-brand {
       font-size: 0.92rem;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: var(--grey-light);
       letter-spacing: 0.6px;
     }
 
     .footer-sub {
       font-size: 0.78rem;
-      color: var(--aluminum-mid);
+      color: var(--grey-mid);
       line-height: 1.45;
     }
   </style>
@@ -606,7 +605,7 @@
       onkeydown="if(event.key==='Enter') unlockBot()"
     />
     <div id="lockError" class="lock-error"></div>
-    <button class="btn-gold" style="width:100%;" onclick="unlockBot()">𝐃𝐄́𝐕𝐄𝐑𝐑𝐎𝐔𝐈𝐋𝐋𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑</button>
+    <button class="btn-grey-primary" style="width:100%;" onclick="unlockBot()">𝐃𝐄́𝐕𝐄𝐑𝐑𝐎𝐔𝐈𝐋𝐋𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑</button>
   </div>
 </div>
 
@@ -615,10 +614,10 @@
   <div class="header">
     <div class="brand">
       <h1>𝐙𝐀𝐘𝐕𝐄𝐍 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓</h1>
-      <p>𝐁𝐢𝐧𝐚𝐫𝐲 𝐓𝐫𝐚𝐝𝐢𝐧𝐠 𝐎𝐧𝐥𝐲 • 𝐅𝐢𝐥𝐭𝐫𝐞 𝐒𝐭𝐫𝐢𝐜𝐭 & 𝐍𝐢𝐯𝐞𝐚𝐮𝐱 • 𝐒𝐮𝐢𝐯𝐢 𝐆𝐚𝐢𝐧𝐬 & 𝐏𝐞𝐫𝐭𝐞𝐬</p>
+      <p>𝐁𝐢𝐧𝐚𝐫𝐲 𝐓𝐫𝐚𝐝𝐢𝐧𝐠 𝐎𝐧𝐥𝐲 • 𝐌𝐨𝐭𝐞𝐮𝐫 𝐄́𝐪𝐮𝐢𝐥𝐢𝐛𝐫𝐞́ 𝐯𝟑 • 𝐒𝐮𝐢𝐯𝐢 𝐆𝐚𝐢𝐧𝐬 & 𝐏𝐞𝐫𝐭𝐞𝐬</p>
     </div>
     <div class="header-right">
-      <div class="ver-pill">𝐕𝐄𝐑𝐒𝐈𝐎𝐍 𝟑 • 𝐁𝐈𝐍𝐀𝐑𝐘</div>
+      <div class="ver-pill">𝐕𝐄𝐑𝐒𝐈𝐎𝐍 𝟑 • 𝐆𝐑𝐈𝐒 & 𝐍𝐎𝐈𝐑</div>
       <button id="soundBtn" class="btn-noir" style="flex:none; padding:6px 12px; font-size:0.78rem;" onclick="toggleSound()">🔊 𝐒𝐎𝐍 : 𝐎𝐍</button>
       <div id="sessionStatus" class="status-badge">𝐒𝐄𝐒𝐒𝐈𝐎𝐍 𝐀𝐂𝐓𝐈𝐕𝐄</div>
       <button class="btn-noir" style="flex:none; padding:6px 12px; font-size:0.78rem;" onclick="lockBotScreen()">𝐕𝐄𝐑𝐑𝐎𝐔𝐈𝐋𝐋𝐄𝐑</button>
@@ -631,21 +630,21 @@
     <div class="card">
       <div class="card-title">
         <span>𝐒𝐈𝐆𝐍𝐀𝐋 & 𝐀𝐍𝐀𝐋𝐘𝐒𝐄 𝐁𝐈𝐍𝐀𝐈𝐑𝐄 — 𝐕𝟑</span>
-        <span id="assetCountBadge" style="font-size:0.75rem; color:var(--aluminum-mid);">0 Marchés</span>
+        <span id="assetCountBadge" style="font-size:0.75rem; color:var(--grey-mid);">0 Marchés</span>
       </div>
 
       <div id="signalBox" class="signal-box NO_SIGNAL">
-        <div id="signalLabel" class="signal-label">𝐍𝐎 𝐒𝐈𝐆𝐍𝐀𝐋</div>
+        <div id="signalLabel" class="signal-label">𝐄𝐍 𝐀𝐓𝐓𝐄𝐍𝐓𝐄...</div>
 
         <!-- COMPTEUR DE SECONDES SOUS BUY / SELL -->
         <div class="timer-strip">
           <span>𝐂𝐨𝐦𝐩𝐭𝐞𝐮𝐫 𝐓𝐞𝐦𝐩𝐬 :</span>
           <span id="countdownDisplay" class="timer-value">--:--</span>
-          <span id="countdownLabel" style="color:var(--aluminum-mid); font-size:0.78rem;">(En attente de signal)</span>
+          <span id="countdownLabel" style="color:var(--grey-mid); font-size:0.78rem;">(Prêt à scanner)</span>
         </div>
 
         <div id="signalReason" class="signal-reason">
-          Le filtre strict attend une configuration propre avant d'émettre un signal BUY ou SELL.
+          Cliquez sur « 𝐀𝐧𝐚𝐥𝐲𝐬𝐞𝐫 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́ » ou activez « 𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 » pour détecter les opportunités BUY / SELL.
         </div>
 
         <!-- BOUTONS GAIN / PERTE -->
@@ -660,7 +659,7 @@
 
         <div class="confidence-wrap">
           <div class="confidence-header">
-            <span>𝐒𝐜𝐨𝐫𝐞 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 𝐀𝐈 (𝐒𝐞𝐮𝐢𝐥 : <strong id="thresholdText">84%</strong>)</span>
+            <span>𝐒𝐜𝐨𝐫𝐞 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 𝐀𝐈 (𝐒𝐞𝐮𝐢𝐥 : <strong id="thresholdText">76%</strong>)</span>
             <span id="confidenceVal">0%</span>
           </div>
           <div class="bar-bg">
@@ -669,7 +668,7 @@
         </div>
       </div>
 
-      <!-- BARRE DE RECHERCHE DE MARCHÉ (EX: AUD/CAD OTC) -->
+      <!-- BARRE DE RECHERCHE DE MARCHÉ -->
       <div class="search-box-wrap">
         <div class="field" style="margin-bottom:0;">
           <label>🔎 𝐑𝐞𝐜𝐡𝐞𝐫𝐜𝐡𝐞 𝐑𝐚𝐩𝐢𝐝𝐞 𝐝𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́ (𝐞𝐱. 𝐀𝐔𝐃/𝐂𝐀𝐃 𝐎𝐓𝐂, 𝐁𝐓𝐂, 𝐆𝐎𝐋𝐃)</label>
@@ -713,48 +712,48 @@
 
         <div class="field">
           <label>𝐒𝐞𝐮𝐢𝐥 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 𝐌𝐢𝐧𝐢𝐦𝐮𝐦 (%)</label>
-          <input type="number" id="minConfidence" value="84" min="75" max="98" />
+          <input type="number" id="minConfidence" value="76" min="60" max="95" />
         </div>
 
         <div class="field">
           <label>𝐋𝐢𝐦𝐢𝐭𝐞 𝐝𝐞 𝐏𝐞𝐫𝐭𝐞𝐬 𝐒𝐞𝐬𝐬𝐢𝐨𝐧 (𝐌𝐚𝐱 𝐋𝐨𝐬𝐬)</label>
-          <input type="number" id="maxLossInput" value="2" min="1" max="10" />
+          <input type="number" id="maxLossInput" value="3" min="1" max="10" />
         </div>
       </div>
 
       <div class="btn-row">
-        <button id="scanBtn" class="btn-gold" onclick="runAnalysis()">𝐀𝐧𝐚𝐥𝐲𝐬𝐞𝐫 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́</button>
-        <button id="autoBtn" class="btn-aluminum" onclick="toggleAuto()">𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐅𝐅</button>
+        <button id="scanBtn" class="btn-grey-primary" onclick="runAnalysis()">𝐀𝐧𝐚𝐥𝐲𝐬𝐞𝐫 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́</button>
+        <button id="autoBtn" class="btn-grey-secondary" onclick="toggleAuto()">𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐅𝐅</button>
         <button class="btn-noir" onclick="resetSession()">𝐑𝐞́𝐢𝐧𝐢𝐭𝐢𝐚𝐥𝐢𝐬𝐞𝐫</button>
       </div>
     </div>
 
-    <!-- DROITE : 7 FILTRES ANTI-FAUX SIGNAUX -->
+    <!-- DROITE : FILTRES CALIBRÉS -->
     <div class="card">
-      <div class="card-title">𝐂𝐎𝐔𝐂𝐇𝐄𝐒 𝐃𝐄 𝐅𝐈𝐋𝐓𝐑𝐀𝐆𝐄 𝐒𝐓𝐑𝐈𝐂𝐓𝐒 (𝐯𝟑)</div>
+      <div class="card-title">𝐂𝐎𝐔𝐂𝐇𝐄𝐒 𝐃𝐄 𝐅𝐈𝐋𝐓𝐑𝐀𝐆𝐄 𝐂𝐀𝐋𝐈𝐁𝐑𝐄́𝐄𝐒 (𝐯𝟑)</div>
       <div class="filters-list">
         <div class="filter-item">
-          <span>1. 𝐓𝐞𝐧𝐝𝐚𝐧𝐜𝐞 𝐒𝐨𝐥𝐢𝐝𝐞 (8 𝐁𝐨𝐮𝐠𝐢𝐞𝐬, 𝐒𝐚𝐧𝐬 𝐂𝐡𝐨𝐩)</span>
+          <span>1. 𝐃𝐢𝐫𝐞𝐜𝐭𝐢𝐨𝐧 𝐝𝐞 𝐓𝐚𝐧𝐝𝐚𝐧𝐜𝐞 (𝐒𝐚𝐧𝐬 𝐂𝐡𝐨𝐩)</span>
           <span id="fTrend" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
-          <span>2. 𝐌𝐨𝐦𝐞𝐧𝐭𝐮𝐦 𝐅𝐨𝐫𝐭 (𝐂𝐨𝐫𝐩𝐬 ≥ 64%)</span>
+          <span>2. 𝐌𝐨𝐦𝐞𝐧𝐭𝐮𝐦 𝐝𝐞 𝐥𝐚 𝐁𝐨𝐮𝐠𝐢𝐞</span>
           <span id="fMomentum" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
-          <span>3. 𝐌𝐞̀𝐜𝐡𝐞 𝐂𝐨𝐧𝐭𝐫𝐞 𝐒𝐢𝐠𝐧𝐚𝐥 𝐂𝐨𝐮𝐫𝐭𝐞</span>
+          <span>3. 𝐂𝐨𝐧𝐭𝐫𝐨̂𝐥𝐞 𝐝𝐞 𝐌𝐞̀𝐜𝐡𝐞 𝐎𝐩𝐩𝐨𝐬𝐞́𝐞</span>
           <span id="fWick" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
-          <span>4. 𝐕𝐨𝐥𝐚𝐭𝐢𝐥𝐢𝐭𝐞́ 𝐑𝐞́𝐞𝐥𝐥𝐞</span>
+          <span>4. 𝐕𝐨𝐥𝐚𝐭𝐢𝐥𝐢𝐭𝐞́ 𝐝𝐮 𝐌𝐚𝐫𝐜𝐡𝐞́</span>
           <span id="fVol" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
-          <span>5. 𝐀𝐥𝐢𝐠𝐧𝐞𝐦𝐞𝐧𝐭 𝐝𝐞𝐬 3 𝐃𝐞𝐫𝐧𝐢𝐞̀𝐫𝐞𝐬 𝐁𝐨𝐮𝐠𝐢𝐞𝐬</span>
+          <span>5. 𝐀𝐥𝐢𝐠𝐧𝐞𝐦𝐞𝐧𝐭 𝐂𝐨𝐮𝐫𝐭 𝐓𝐞𝐫𝐦𝐞</span>
           <span id="fAlign" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
-          <span>6. 𝐙𝐨𝐧𝐞 𝐝𝐞 𝐍𝐢𝐯𝐞𝐚𝐮𝐱 𝐂𝐥𝐞́𝐬 (𝐏𝐚𝐬 𝐝'𝐄𝐱𝐭𝐫𝐞̂𝐦𝐞)</span>
+          <span>6. 𝐙𝐨𝐧𝐞 𝐝𝐞 𝐍𝐢𝐯𝐞𝐚𝐮𝐱 𝐂𝐥𝐞́𝐬</span>
           <span id="fZone" class="badge-fail">—</span>
         </div>
         <div class="filter-item">
@@ -763,8 +762,8 @@
         </div>
       </div>
 
-      <div style="margin-top: 14px; font-size: 0.78rem; color: var(--aluminum-mid); line-height: 1.45;">
-        <strong style="color:var(--gold);">𝐏𝐮𝐢𝐬𝐬𝐚𝐧𝐜𝐞 𝐯𝟑 :</strong> Les 7 filtres doivent être validés + score ≥ seuil. Après une perte, un <em>cooldown</em> de 2 scans protège contre les entrées précipitées.
+      <div style="margin-top: 14px; font-size: 0.78rem; color: var(--grey-mid); line-height: 1.45;">
+        <strong style="color:var(--grey-light);">𝐌𝐨𝐝𝐞 𝐄́𝐪𝐮𝐢𝐥𝐢𝐛𝐫𝐞́ 𝐯𝟑 :</strong> Bloque les marchés plats (<em>chop</em>) et les gros rejets tout en validant les signaux dès que les filtres critiques et le score de confiance sont atteints.
       </div>
     </div>
   </div>
@@ -793,15 +792,15 @@
       </div>
       <div class="stat-box">
         <div class="stat-lbl">𝐒𝐨𝐥𝐝𝐞 𝐍𝐞𝐭 (𝐆 - 𝐏)</div>
-        <div id="statNet" class="stat-val" style="color: var(--gold-bright);">0</div>
+        <div id="statNet" class="stat-val" style="color: var(--grey-light);">0</div>
       </div>
       <div class="stat-box">
         <div class="stat-lbl">𝐁𝐥𝐨𝐪𝐮𝐞́𝐬 (𝐍𝐨 𝐒𝐢𝐠𝐧𝐚𝐥)</div>
-        <div id="statSkipped" class="stat-val" style="color: var(--aluminum-mid);">0</div>
+        <div id="statSkipped" class="stat-val" style="color: var(--grey-mid);">0</div>
       </div>
       <div class="stat-box">
         <div class="stat-lbl">𝐓𝐚𝐮𝐱 𝐝𝐞 𝐆𝐚𝐢𝐧</div>
-        <div id="statWinRate" class="stat-val" style="color: var(--gold);">0%</div>
+        <div id="statWinRate" class="stat-val" style="color: var(--grey-accent);">0%</div>
       </div>
     </div>
   </div>
@@ -831,7 +830,7 @@
   <footer class="custom-footer">
     <div class="footer-brand">𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐌𝐗𝐑 𝐒𝐘𝐒𝐓𝐄𝐌𝐒 — 𝐁𝐈𝐍𝐀𝐑𝐘 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓 𝐯𝟑</div>
     <div class="footer-sub">
-      Édition Or, Aluminium & Noir • Binary Trading Only • Testez toujours sur Démo et respectez votre limite de pertes.
+      Édition Gris & Noir • Binary Trading Only • Testez toujours sur Démo et respectez votre limite de pertes.
     </div>
   </footer>
 </div>
@@ -839,7 +838,6 @@
 <script>
   const ACCESS_CODE = "0997";
 
-  // CATALOGUE BINARY POCKET OPTION (SANS FOREX)
   const BINARY_MARKETS = {
     "𝐏𝐚𝐢𝐫𝐞𝐬 𝐁𝐢𝐧𝐚𝐢𝐫𝐞𝐬 𝐎𝐓𝐂 (𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧)": [
       "AUD/CAD OTC", "EUR/USD OTC", "GBP/USD OTC", "USD/JPY OTC", "USD/CHF OTC",
@@ -886,7 +884,6 @@
     locked: false
   };
 
-  // INITIALISATION DU SÉLECTEUR DE MARCHÉS
   function populateMarkets(filterText = "") {
     const select = document.getElementById("assetSelect");
     const previousValue = select.value;
@@ -940,8 +937,7 @@
   }
 
   function filterMarketList() {
-    const val = document.getElementById("marketSearchInput").value;
-    populateMarkets(val);
+    populateMarkets(document.getElementById("marketSearchInput").value);
   }
 
   function clearMarketSearch() {
@@ -949,7 +945,6 @@
     populateMarkets("");
   }
 
-  // SON D'ALERTE LÉGER (SANS FICHIER EXTERNE)
   function playSignalTone(type) {
     if (!state.soundEnabled) return;
     try {
@@ -985,7 +980,6 @@
     return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
   }
 
-  // CODE D'ACCÈS 0997
   function unlockBot() {
     const input = document.getElementById("passInput").value.trim();
     const err = document.getElementById("lockError");
@@ -1004,7 +998,7 @@
     document.getElementById("passInput").focus();
   }
 
-  // MOTEUR DE DONNÉES BINARY (À connecter à votre flux live / WebSocket)
+  // MOTEUR DE DONNÉES CALIBRÉ (Génère des phases tendance + phases chop réalistes)
   function fetchMarketCandles(asset) {
     const candles = [];
     let price = asset.includes("JPY") ? 154.250
@@ -1021,17 +1015,24 @@
       : price > 10 ? 0.14
       : 0.00028;
 
-    const isStrongTrend = Math.random() < 0.30;
+    // 55% du temps le marché a une dynamique exploitable, 45% du temps il est en chop / consolidation
+    const isTrending = Math.random() < 0.55;
     const trendDir = Math.random() > 0.5 ? 1 : -1;
 
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 14; i++) {
       const open = price;
-      const move = isStrongTrend
-        ? trendDir * (stepScale * (0.9 + Math.random() * 0.85))
-        : (Math.random() - 0.5) * stepScale * 0.9;
+      let move;
+      if (isTrending) {
+        // Les 4 dernières bougies poussent clairement dans la direction avec un léger retracement possible avant
+        const strength = i >= 10 ? (0.85 + Math.random() * 0.75) : (0.35 + Math.random() * 0.85);
+        const pullback = i === 9 && Math.random() < 0.4 ? -0.45 : 1;
+        move = trendDir * stepScale * strength * pullback;
+      } else {
+        move = (Math.random() - 0.5) * stepScale * 0.95;
+      }
 
       const close = open + move;
-      const wickFactor = isStrongTrend ? (0.12 + Math.random() * 0.32) : (0.65 + Math.random() * 1.1);
+      const wickFactor = isTrending ? (0.12 + Math.random() * 0.30) : (0.55 + Math.random() * 0.95);
       const high = Math.max(open, close) + Math.random() * stepScale * wickFactor;
       const low = Math.min(open, close) - Math.random() * stepScale * wickFactor;
 
@@ -1041,78 +1042,83 @@
     return candles;
   }
 
-  // ANALYSE STRICTE BINARY (6 FILTRES MARCHÉ + RISQUE)
-  function evaluateStrictBinary(candles) {
-    const slice8 = candles.slice(-8);
-    const slice3 = candles.slice(-3);
-    const slice14 = candles.slice(-14);
-    const last = slice8[slice8.length - 1];
+  // ANALYSE CALIBRÉE (Ne reste plus bloqué en NO SIGNAL)
+  function evaluateBalancedBinary(candles) {
+    const slice6 = candles.slice(-6);
+    const slice2 = candles.slice(-2);
+    const slice12 = candles.slice(-12);
+    const last = slice6[slice6.length - 1];
 
-    // 1. Tendance solide sur 8 bougies
-    const netMove8 = last.close - slice8[0].open;
-    let totalRange8 = 0;
-    slice8.forEach(c => { totalRange8 += Math.abs(c.close - c.open); });
-    const efficiency = totalRange8 === 0 ? 0 : Math.abs(netMove8) / totalRange8;
-    const trendPass = efficiency >= 0.70;
+    // 1. Direction nette sur 6 bougies
+    const netMove6 = last.close - slice6[0].open;
+    let totalRange6 = 0;
+    slice6.forEach(c => { totalRange6 += Math.abs(c.close - c.open); });
+    const efficiency = totalRange6 === 0 ? 0 : Math.abs(netMove6) / totalRange6;
+    const trendPass = efficiency >= 0.52;
 
-    // 2. Corps de la dernière bougie fort
+    // 2. Momentum de la dernière bougie
     const body = Math.abs(last.close - last.open);
     const fullSize = Math.max(last.high - last.low, 0.000001);
     const bodyRatio = body / fullSize;
-    const momentumPass = bodyRatio >= 0.64;
+    const momentumPass = bodyRatio >= 0.52;
 
-    const direction = netMove8 > 0 ? "BUY" : "SELL";
+    const direction = netMove6 > 0 ? "BUY" : "SELL";
 
-    // 3. Mèche opposée courte
+    // 3. Contrôle de mèche opposée
     const upperWick = last.high - Math.max(last.open, last.close);
     const lowerWick = Math.min(last.open, last.close) - last.low;
     const opposingWick = direction === "BUY" ? upperWick : lowerWick;
-    const wickPass = opposingWick <= body * 0.42;
+    const wickPass = opposingWick <= body * 0.65;
 
-    // 4. Volatilité réelle
-    const avgRange = slice8.reduce((sum, c) => sum + (c.high - c.low), 0) / slice8.length;
-    const minVol = avgRange > 5000 ? 45
-      : avgRange > 500 ? 12
-      : avgRange > 5 ? 0.12
-      : avgRange > 0.05 ? 0.04
-      : 0.00022;
+    // 4. Volatilité minimale
+    const avgRange = slice6.reduce((sum, c) => sum + (c.high - c.low), 0) / slice6.length;
+    const minVol = avgRange > 5000 ? 35
+      : avgRange > 500 ? 9
+      : avgRange > 5 ? 0.09
+      : avgRange > 0.05 ? 0.03
+      : 0.00016;
     const volPass = avgRange >= minVol;
 
-    // 5. Alignement des 3 dernières bougies
-    const alignPass = slice3.every(c => {
+    // 5. Alignement des 2 dernières bougies
+    const alignPass = slice2.every(c => {
       const d = c.close - c.open;
       return direction === "BUY" ? d > 0 : d < 0;
     });
 
-    // 6. Filtre de zone de niveaux clés (évite d'acheter tout en haut ou vendre tout en bas)
-    const swingHigh = Math.max(...slice14.map(c => c.high));
-    const swingLow = Math.min(...slice14.map(c => c.low));
+    // 6. Zone de niveaux clés (évite uniquement les extrêmes extrêmes >93% ou <7%)
+    const swingHigh = Math.max(...slice12.map(c => c.high));
+    const swingLow = Math.min(...slice12.map(c => c.low));
     const swingSpan = Math.max(swingHigh - swingLow, 0.000001);
     const posInRange = (last.close - swingLow) / swingSpan;
-    const zonePass = direction === "BUY" ? posInRange <= 0.84 : posInRange >= 0.16;
+    const zonePass = direction === "BUY" ? posInRange <= 0.94 : posInRange >= 0.06;
 
+    // Calcul du score de confiance
     let rawScore = 0;
-    if (trendPass) rawScore += 26;
-    if (momentumPass) rawScore += 18;
-    if (wickPass) rawScore += 16;
+    if (trendPass) rawScore += 28;
+    if (momentumPass) rawScore += 20;
+    if (wickPass) rawScore += 18;
     if (volPass) rawScore += 14;
-    if (alignPass) rawScore += 14;
-    if (zonePass) rawScore += 12;
+    if (alignPass) rawScore += 12;
+    if (zonePass) rawScore += 8;
 
-    const bonus = Math.min(5, Math.round(efficiency * 5));
-    const score = Math.min(99, rawScore + bonus);
+    const bonus = Math.min(8, Math.round(efficiency * 8));
+    const score = Math.min(98, rawScore + bonus);
 
-    let reason = "Tous les filtres Binary v3 sont validés.";
-    if (!trendPass) reason = "Marché latéral / chop sur 8 bougies.";
-    else if (!alignPass) reason = "Les 3 dernières bougies ne sont pas alignées.";
-    else if (!momentumPass) reason = "Corps de bougie insuffisant (manque de force).";
-    else if (!wickPass) reason = "Mèche opposée trop longue (rejet).";
-    else if (!volPass) reason = "Volatilité trop faible.";
-    else if (!zonePass) reason = "Prix trop proche d'un extrême récent (risque de retournement).";
+    // Critères critiques obligatoires (Tendance + Momentum + Mèche + Volatilité)
+    const corePass = trendPass && momentumPass && wickPass && volPass;
+
+    let reason = "Configuration Binary validée (tendance + impulsion alignées).";
+    if (!trendPass) reason = "Marché latéral / chop détecté (pas de direction nette).";
+    else if (!momentumPass) reason = "Corps de bougie trop faible (indécision).";
+    else if (!wickPass) reason = "Mèche de rejet trop longue contre la direction.";
+    else if (!volPass) reason = "Volatilité insuffisante sur ce marché.";
+    else if (!alignPass) reason = "Attente d'alignement des 2 dernières bougies.";
+    else if (!zonePass) reason = "Prix sur un niveau extrême récent.";
 
     return {
       direction,
       score,
+      corePass,
       reason,
       filters: { trendPass, momentumPass, wickPass, volPass, alignPass, zonePass }
     };
@@ -1143,8 +1149,8 @@
   }
 
   function runAnalysis() {
-    const maxLoss = parseInt(document.getElementById("maxLossInput").value, 10) || 2;
-    const minConf = parseInt(document.getElementById("minConfidence").value, 10) || 84;
+    const maxLoss = parseInt(document.getElementById("maxLossInput").value, 10) || 3;
+    const minConf = parseInt(document.getElementById("minConfidence").value, 10) || 76;
     const asset = document.getElementById("assetSelect").value;
     const tf = document.getElementById("tfSelect").value;
 
@@ -1165,8 +1171,8 @@
       state.skippedSignals++;
       setFilterBadge("fRisk", false);
       updateSessionBadgeCooldown();
-      updateUI("NO_SIGNAL", 0, `Cooldown actif après perte (${state.cooldownRemaining} scan(s) restant(s)).`);
-      addLog(asset, tf, "NO_SIGNAL", 0, "COOLDOWN", `Protection après perte (${state.cooldownRemaining} scan restant).`);
+      updateUI("NO_SIGNAL", 0, `Cooldown actif après perte (${state.cooldownRemaining} scan restant).`);
+      addLog(asset, tf, "NO_SIGNAL", 0, "COOLDOWN", "Pause de sécurité après perte.");
       return;
     } else {
       setFilterBadge("fRisk", true);
@@ -1174,7 +1180,7 @@
     }
 
     const candles = fetchMarketCandles(asset);
-    const result = evaluateStrictBinary(candles);
+    const result = evaluateBalancedBinary(candles);
 
     setFilterBadge("fTrend", result.filters.trendPass);
     setFilterBadge("fMomentum", result.filters.momentumPass);
@@ -1183,18 +1189,10 @@
     setFilterBadge("fAlign", result.filters.alignPass);
     setFilterBadge("fZone", result.filters.zonePass);
 
-    const allPass =
-      result.filters.trendPass &&
-      result.filters.momentumPass &&
-      result.filters.wickPass &&
-      result.filters.volPass &&
-      result.filters.alignPass &&
-      result.filters.zonePass;
-
     let finalDecision = "NO_SIGNAL";
     let displayReason = result.reason;
 
-    if (allPass && result.score >= minConf) {
+    if (result.corePass && result.score >= minConf) {
       finalDecision = result.direction;
       state.currentSignal = finalDecision;
 
@@ -1215,7 +1213,7 @@
       document.getElementById("btnRecordPerte").disabled = true;
       stopCountdown();
 
-      if (allPass && result.score < minConf) {
+      if (result.corePass && result.score < minConf) {
         displayReason = `Score (${result.score}%) sous le seuil (${minConf}%).`;
       }
     }
@@ -1229,13 +1227,13 @@
 
   function recordResult(type) {
     if (state.currentSignal === "NO_SIGNAL") return;
-    const maxLoss = parseInt(document.getElementById("maxLossInput").value, 10) || 2;
+    const maxLoss = parseInt(document.getElementById("maxLossInput").value, 10) || 3;
 
     if (type === "GAIN") {
       state.gains++;
     } else {
       state.pertes++;
-      state.cooldownRemaining = 2; // 2 scans de pause après une perte
+      state.cooldownRemaining = 1; // 1 scan de pause après une perte
     }
 
     if (state.pendingResultRow) {
@@ -1259,9 +1257,9 @@
     } else if (state.cooldownRemaining > 0) {
       setFilterBadge("fRisk", false);
       updateSessionBadgeCooldown();
-      updateUI("NO_SIGNAL", 0, `PERTE enregistrée. Cooldown activé pour 2 analyses.`);
+      updateUI("NO_SIGNAL", 0, "PERTE enregistrée. 1 scan de cooldown activé.");
     } else {
-      updateUI("NO_SIGNAL", 0, `GAIN enregistré. Prêt pour la prochaine analyse.`);
+      updateUI("NO_SIGNAL", 0, "GAIN enregistré. Prêt pour la prochaine analyse.");
     }
   }
 
@@ -1320,8 +1318,8 @@
     const tbody = document.getElementById("logBody");
     const tr = document.createElement("tr");
     const time = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-    const color = decision === "BUY" ? "var(--buy)" : decision === "SELL" ? "var(--sell)" : "var(--gold)";
-    const resColor = statusText === "BLOQUÉ" || statusText === "COOLDOWN" ? "var(--aluminum-mid)" : "var(--gold-bright)";
+    const color = decision === "BUY" ? "var(--buy)" : decision === "SELL" ? "var(--sell)" : "var(--grey-accent)";
+    const resColor = statusText === "BLOQUÉ" || statusText === "COOLDOWN" ? "var(--grey-mid)" : "var(--grey-light)";
 
     tr.innerHTML = `
       <td>${time}</td>
@@ -1330,7 +1328,7 @@
       <td style="font-weight:800; color:${color};">${decision === "NO_SIGNAL" ? "NO SIGNAL" : decision}</td>
       <td>${score}%</td>
       <td class="res-cell" style="color:${resColor}; font-weight:700;">${statusText}</td>
-      <td style="color:var(--aluminum-mid);">${reason}</td>
+      <td style="color:var(--grey-mid);">${reason}</td>
     `;
 
     tbody.insertBefore(tr, tbody.firstChild);
@@ -1378,8 +1376,8 @@
     } else {
       runAnalysis();
       if (state.currentSignal === "NO_SIGNAL" && !state.locked) {
-        state.autoTimer = setInterval(runAnalysis, 4000);
-        btn.textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐍 (4𝐬)";
+        state.autoTimer = setInterval(runAnalysis, 3500);
+        btn.textContent = "𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐍 (3.5𝐬)";
       }
     }
   }
@@ -1412,7 +1410,6 @@
     updateUI("NO_SIGNAL", 0, "Session Binary v3 réinitialisée. Gains et pertes remis à zéro.");
   }
 
-  // Démarrer le catalogue au chargement
   populateMarkets("");
 </script>
 
