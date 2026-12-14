@@ -1,0 +1,103 @@
+<div>
+  <div id="rightFiltersCard" class="card">
+    <div class="card-title">𝐂𝐎𝐔𝐂𝐇𝐄𝐒 𝐃𝐄 𝐅𝐈𝐋𝐓𝐑𝐀𝐆𝐄 𝐒𝐎𝐋𝐈𝐃𝐄𝐒 (𝐯𝟒)</div>
+    <div class="filters-list">
+      <div class="filter-item">
+        <span>1. 𝐓𝐞𝐧𝐝𝐚𝐧𝐜𝐞 𝐂𝐥𝐚𝐢𝐫𝐞 (𝐏𝐚𝐬 𝐝'𝐈𝐧𝐯𝐞𝐫𝐬𝐢𝐨𝐧 𝐁𝐫𝐮𝐬𝐪𝐮𝐞)</span>
+        <span id="fTrend" class="badge-fail">—</span>
+      </div>
+      <div class="filter-item">
+        <span>2. 𝐈𝐦𝐩𝐮𝐥𝐬𝐢𝐨𝐧 𝐝𝐞 𝐥𝐚 𝐁𝐨𝐮𝐠𝐢𝐞</span>
+        <span id="fMomentum" class="badge-fail">—</span>
+      </div>
+      <div class="filter-item">
+        <span>3. 𝐌𝐞̀𝐜𝐡𝐞 𝐂𝐨𝐧𝐭𝐫𝐞 𝐒𝐢𝐠𝐧𝐚𝐥 𝐌𝐚𝐢̂𝐭𝐫𝐢𝐬𝐞́𝐞</span>
+        <span id="fWick" class="badge-fail">—</span>
+      </div>
+      <div class="filter-item">
+        <span>4. 𝐕𝐨𝐥𝐚𝐭𝐢𝐥𝐢𝐭𝐞́ 𝐄𝐱𝐩𝐥𝐨𝐢𝐭𝐚𝐛𝐥𝐞</span>
+        <span id="fVol" class="badge-fail">—</span>
+      </div>
+      <div class="filter-item">
+        <span>5. 𝐂𝐨𝐧𝐭𝐢𝐧𝐮𝐢𝐭𝐞́ 𝐝𝐞 𝐌𝐨𝐮𝐯𝐞𝐦𝐞𝐧𝐭</span>
+        <span id="fAlign" class="badge-fail">—</span>
+      </div>
+      <div class="filter-item">
+        <span>6. 𝐏𝐨𝐬𝐢𝐭𝐢𝐨𝐧 𝐍𝐢𝐯𝐞𝐚𝐮𝐱 𝐂𝐥𝐞́𝐬</span>
+        <span id="fZone" class="badge-fail">—</span>
+      </div>
+      <div class="filter-item">
+        <span>7. 𝐕𝐞𝐫𝐫𝐨𝐮𝐢𝐥𝐥𝐚𝐠𝐞 𝐓𝐫𝐚𝐝𝐞 & 𝐑𝐢𝐬𝐪𝐮𝐞</span>
+        <span id="fRisk" class="badge-pass">OK</span>
+      </div>
+    </div>
+
+    <div style="margin-top: 14px; font-size: 0.78rem; color: var(--grey-mid); line-height: 1.45;">
+      <strong style="color:var(--grey-light);">𝐏𝐫𝐨𝐭𝐞𝐜𝐭𝐢𝐨𝐧 𝐯𝟒 :</strong> Utilise les bougies réelles disponibles (aucune bougie aléatoire inventée) et verrouille chaque signal <strong>BUY</strong> ou <strong>SELL</strong> pendant la durée du trade.
+    </div>
+  </div>
+
+  <div id="bottomSectionsStack" style="display:grid; gap:16px;">
+    <div class="card">
+      <div class="card-title">
+        <span>𝐒𝐔𝐈𝐕𝐈 𝐃𝐄𝐒 𝐆𝐀𝐈𝐍𝐒, 𝐏𝐄𝐑𝐓𝐄𝐒 & 𝐃𝐈𝐒𝐂𝐈𝐏𝐋𝐈𝐍𝐄</span>
+        <button
+          type="button"
+          style="padding:5px 12px; font-size:0.75rem;"
+          onclick="copySessionSummary()"
+        >
+          📋 𝐂𝐨𝐩𝐢𝐞𝐫 𝐑𝐞́𝐬𝐮𝐦𝐞́
+        </button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-lbl">𝐆𝐚𝐢𝐧𝐬 𝐑𝐞́𝐞𝐥𝐬 (+1)</div>
+          <div id="statGains" class="stat-val" style="color: var(--buy);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">𝐏𝐞𝐫𝐭𝐞𝐬 𝐑𝐞́𝐞𝐥𝐥𝐞𝐬 (-1)</div>
+          <div id="statPertes" class="stat-val" style="color: var(--sell);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">𝐒𝐨𝐥𝐝𝐞 𝐍𝐞𝐭 (𝐆 - 𝐏)</div>
+          <div id="statNet" class="stat-val" style="color: var(--grey-light);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">𝐁𝐥𝐨𝐪𝐮𝐞́𝐬 (𝐍𝐨 𝐒𝐢𝐠𝐧𝐚𝐥)</div>
+          <div id="statSkipped" class="stat-val" style="color: var(--grey-mid);">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">𝐓𝐚𝐮𝐱 𝐝𝐞 𝐆𝐚𝐢𝐧</div>
+          <div id="statWinRate" class="stat-val" style="color: var(--grey-accent);">0%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">𝐉𝐎𝐔𝐑𝐍𝐀𝐋 𝐃𝐄𝐒 𝐒𝐈𝐆𝐍𝐀𝐔𝐗 & 𝐑𝐄́𝐒𝐔𝐋𝐓𝐀𝐓𝐒 — 𝐕𝟒</div>
+      <div class="table-wrap">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>𝐇𝐞𝐮𝐫𝐞</th>
+              <th>𝐌𝐚𝐫𝐜𝐡𝐞́</th>
+              <th>𝐁𝐨𝐮𝐠𝐢𝐞 / 𝐓𝐫𝐚𝐝𝐞</th>
+              <th>𝐒𝐢𝐠𝐧𝐚𝐥</th>
+              <th>𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞</th>
+              <th>𝐑𝐞́𝐬𝐮𝐥𝐭𝐚𝐭</th>
+              <th>𝐃𝐞́𝐭𝐚𝐢𝐥𝐬 / 𝐅𝐢𝐥𝐭𝐫𝐞</th>
+            </tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="custom-footer">
+      <div class="footer-brand">𝐙𝐀𝐘𝐕𝐄𝐍 • 𝐌𝐗𝐑 𝐒𝐘𝐒𝐓𝐄𝐌𝐒 — 𝐁𝐈𝐍𝐀𝐑𝐘 𝐀𝐈 𝐒𝐍𝐈𝐏𝐄𝐑 𝐁𝐎𝐓 𝐯𝟒</div>
+      <div class="footer-sub">
+        Édition Gris Transparent • Boutons Transparents • Binary Trading Only • Testez toujours sur Démo et gérez votre risque.
+      </div>
+    </footer>
+  </div>
+</div>
