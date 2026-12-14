@@ -1,0 +1,118 @@
+<div class="card">
+  <div class="card-title">
+    <span>𝐒𝐈𝐆𝐍𝐀𝐋 & 𝐀𝐍𝐀𝐋𝐘𝐒𝐄 𝐁𝐈𝐍𝐀𝐈𝐑𝐄 — 𝐕𝟒</span>
+    <span id="assetCountBadge" style="font-size:0.74rem; color:var(--grey-mid);">0 Marchés</span>
+  </div>
+
+  <div id="signalBox" class="signal-box NO_SIGNAL">
+    <div id="signalLabel" class="signal-label">𝐍𝐎 𝐒𝐈𝐆𝐍𝐀𝐋</div>
+
+    <div class="timers-row">
+      <div class="timer-pill">
+        <span>𝐓𝐫𝐚𝐝𝐞 :</span>
+        <span id="tradeCountdown" class="timer-value">--:--</span>
+      </div>
+      <div class="timer-pill">
+        <span>𝐂𝐥𝐨̂𝐭𝐮𝐫𝐞 𝐁𝐨𝐮𝐠𝐢𝐞 (<span id="activeCandleTfLabel">1m</span>) :</span>
+        <span id="candleCountdown" class="timer-value">--:--</span>
+      </div>
+    </div>
+
+    <div id="signalReason" class="signal-reason">
+      Cliquez sur « 𝐀𝐧𝐚𝐥𝐲𝐬𝐞𝐫 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́ » pour charger les bougies réelles et évaluer le marché. Lorsqu'un signal BUY ou SELL est émis, il reste verrouillé jusqu'à la fin du temps ou votre résultat.
+    </div>
+
+    <div class="result-actions">
+      <button id="btnRecordGain" class="btn-trans-gain" onclick="recordResult('GAIN')" disabled>
+        ✅ 𝐌𝐀𝐑𝐐𝐔𝐄𝐑 𝐆𝐀𝐈𝐍 (+1)
+      </button>
+      <button id="btnRecordPerte" class="btn-trans-perte" onclick="recordResult('PERTE')" disabled>
+        ❌ 𝐌𝐀𝐑𝐐𝐔𝐄𝐑 𝐏𝐄𝐑𝐓𝐄 (-1)
+      </button>
+    </div>
+
+    <div class="confidence-wrap">
+      <div class="confidence-header">
+        <span>𝐒𝐜𝐨𝐫𝐞 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 𝐀𝐈 (𝐒𝐞𝐮𝐢𝐥 : <strong id="thresholdText">78%</strong>)</span>
+        <span id="confidenceVal">0%</span>
+      </div>
+      <div class="bar-bg">
+        <div id="confidenceBar" class="bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-box-wrap">
+    <div class="field" style="margin-bottom:0;">
+      <label>🔎 𝐑𝐞𝐜𝐡𝐞𝐫𝐜𝐡𝐞 𝐑𝐚𝐩𝐢𝐝𝐞 𝐝𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́ (𝐞𝐱. 𝐀𝐔𝐃/𝐂𝐀𝐃 𝐎𝐓𝐂, 𝐁𝐓𝐂, 𝐆𝐎𝐋𝐃)</label>
+      <input
+        type="text"
+        id="marketSearchInput"
+        placeholder="Tapez un nom de marché ou OTC (ex: AUD/CAD OTC)..."
+        oninput="filterMarketList()"
+      />
+    </div>
+    <div class="search-meta">
+      <span id="searchResultInfo">Tous les marchés Binary Pocket Option affichés</span>
+      <button
+        type="button"
+        style="padding:4px 10px; font-size:0.73rem;"
+        onclick="clearMarketSearch()"
+      >
+        𝐄𝐟𝐟𝐚𝐜𝐞𝐫
+      </button>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="field">
+      <label>𝐌𝐚𝐫𝐜𝐡𝐞́ 𝐁𝐢𝐧𝐚𝐢𝐫𝐞 𝐏𝐨𝐜𝐤𝐞𝐭 𝐎𝐩𝐭𝐢𝐨𝐧</label>
+      <select id="assetSelect"></select>
+    </div>
+
+    <div class="field">
+      <label>𝐓𝐢𝐦𝐞𝐟𝐫𝐚𝐦𝐞 𝐂𝐥𝐨̂𝐭𝐮𝐫𝐞 𝐁𝐨𝐮𝐠𝐢𝐞</label>
+      <select id="candleTfSelect" onchange="syncCandleTfLabel()">
+        <option value="5s">5 Secondes</option>
+        <option value="15s">15 Secondes</option>
+        <option value="30s">30 Secondes</option>
+        <option value="1m" selected>1 Minute</option>
+        <option value="2m">2 Minutes</option>
+        <option value="5m">5 Minutes</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>𝐃𝐮𝐫𝐞́𝐞 𝐝𝐮 𝐓𝐫𝐚𝐝𝐞 (𝐄𝐱𝐩𝐢𝐫𝐚𝐭𝐢𝐨𝐧)</label>
+      <select id="tradeDurationSelect">
+        <option value="15s">15 Secondes</option>
+        <option value="30s">30 Secondes</option>
+        <option value="1m" selected>1 Minute</option>
+        <option value="2m">2 Minutes</option>
+        <option value="3m">3 Minutes</option>
+        <option value="5m">5 Minutes</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>𝐒𝐞𝐮𝐢𝐥 𝐝𝐞 𝐂𝐨𝐧𝐟𝐢𝐚𝐧𝐜𝐞 𝐌𝐢𝐧𝐢𝐦𝐮𝐦 (%)</label>
+      <input type="number" id="minConfidence" value="78" min="65" max="95" />
+    </div>
+
+    <div class="field">
+      <label>𝐋𝐢𝐦𝐢𝐭𝐞 𝐝𝐞 𝐏𝐞𝐫𝐭𝐞𝐬 𝐒𝐞𝐬𝐬𝐢𝐨𝐧 (𝐌𝐚𝐱 𝐋𝐨𝐬𝐬)</label>
+      <input type="number" id="maxLossInput" value="3" min="1" max="10" />
+    </div>
+
+    <div class="field">
+      <label>𝐒𝐭𝐚𝐛𝐢𝐥𝐢𝐭𝐞́ 𝐒𝐢𝐠𝐧𝐚𝐥 (𝐕𝐞𝐫𝐫𝐨𝐮𝐢𝐥𝐥𝐚𝐠𝐞 𝐀𝐜𝐭𝐢𝐟)</label>
+      <input type="text" value="Pas d'inversion BUY/SELL à chaud" disabled />
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button id="scanBtn" class="btn-trans-primary" onclick="runAnalysis()">𝐀𝐧𝐚𝐥𝐲𝐬𝐞𝐫 𝐥𝐞 𝐌𝐚𝐫𝐜𝐡𝐞́</button>
+    <button id="autoBtn" class="btn-trans-secondary" onclick="toggleAuto()">𝐀𝐮𝐭𝐨-𝐒𝐜𝐚𝐧 : 𝐎𝐅𝐅</button>
+    <button onclick="resetSession()">𝐑𝐞́𝐢𝐧𝐢𝐭𝐢𝐚𝐥𝐢𝐬𝐞𝐫</button>
+  </div>
+</div>
